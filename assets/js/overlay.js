@@ -418,20 +418,20 @@ export const LAYOUT_LABELS = {
 };
 export const LAYOUT_DEFAULTS = {
     horizontal: {
-        logo:     { x: 2,  y: 85, visible: true, scale: 1 },
-        social:   { x: 78, y: 6,  visible: true, scale: 1 },
-        comando:  { x: 2,  y: 6,  visible: true, scale: 1 },
-        raid:     { x: 50, y: 8,  visible: true, scale: 1 },
-        sponsors: { x: 68, y: 80, visible: true, scale: 1 },
-        codigos:  { x: 84, y: 91, visible: true, scale: 1 }
+        logo:     { x: 2.3,  y: 85.2, visible: true, scale: 1 },
+        social:   { x: 78,   y: 6,    visible: true, scale: 1 },
+        comando:  { x: 2.3,  y: 5.9,  visible: true, scale: 1 },
+        raid:     { x: 50,   y: 8.3,  visible: true, scale: 1 },
+        sponsors: { x: 75.2, y: 86.6, visible: true, scale: 1 },
+        codigos:  { x: 86.8, y: 86.6, visible: true, scale: 1 }
     },
     vertical: {
-        logo:     { x: 25, y: 3,  visible: true, scale: 1 },
-        social:   { x: 5,  y: 38, visible: true, scale: 1 },
-        comando:  { x: 5,  y: 58, visible: true, scale: 1 },
-        raid:     { x: 30, y: 78, visible: true, scale: 1 },
-        sponsors: { x: 6,  y: 30, visible: true, scale: 1 },
-        codigos:  { x: 6,  y: 44, visible: true, scale: 1 }
+        logo:     { x: 25,   y: 3.3,  visible: true, scale: 1 },
+        social:   { x: 5.3,  y: 50,   visible: true, scale: 1 },
+        comando:  { x: 5.3,  y: 74,   visible: true, scale: 1 },
+        raid:     { x: 50,   y: 50,   visible: true, scale: 1 },
+        sponsors: { x: 5.9,  y: 29.6, visible: true, scale: 1 },
+        codigos:  { x: 5.9,  y: 44.4, visible: true, scale: 1 }
     }
 };
 
@@ -461,6 +461,25 @@ const LAYOUT_ANCHOR_OFFSET = {
     horizontal: { logo: { x: 0, y: 0 }, social: { x: 0, y: 0 }, comando: { x: 0, y: 0 }, raid: { x: .5, y: 0 }, sponsors: { x: 0, y: 0 }, codigos: { x: 0, y: 0 } },
     vertical: { logo: { x: 0, y: 0 }, social: { x: 0, y: .5 }, comando: { x: 0, y: .5 }, raid: { x: .5, y: .5 }, sponsors: { x: 0, y: 0 }, codigos: { x: 0, y: 0 } }
 };
+
+// Propiedades inline que escribe el layout guardado sobre cada elemento.
+// Al recibir una actualización (o al restablecer, que borra el layout) se
+// quitan todas: así el elemento vuelve a su CSS original en vivo, sin
+// depender de recargar la página en OBS.
+const LAYOUT_INLINE_PROPS = ["left", "top", "right", "bottom", "display", "transform", "transform-origin", "width"];
+function limpiarGeometriaLayout(el) {
+    for (const prop of LAYOUT_INLINE_PROPS) el.style.removeProperty(prop);
+}
+
+// Con left fijo, right queda en auto y el elemento se achica a su contenido.
+// En vertical, redes y comandos son de ancho completo (304px en el CSS),
+// así que se les fija el mismo ancho para que el layout guardado se vea igual.
+const LAYOUT_ANCHO_VERTICAL = { social: "304px", comando: "304px" };
+function aplicarGeometriaLayout(el, orientacion, key) {
+    el.style.right = "auto";
+    el.style.bottom = "auto";
+    el.style.width = orientacion === "vertical" ? (LAYOUT_ANCHO_VERTICAL[key] || "") : "";
+}
 
 // Calcula el x/y (en %) más cercano al pedido que mantiene TODO el
 // elemento -ya escalado y con su offset de centrado si tiene- dentro del
@@ -495,12 +514,12 @@ export function initCustomLayout(orientacion) {
     onSnapshot(doc(db, "overlayLayout", canal), (snapshot) => {
         const layout = (snapshot.exists() ? snapshot.data()[orientacion] : null) || {};
         for (const [key, getEl] of Object.entries(LAYOUT_ELEMENTOS)) {
-            const pos = layout[key];
-            if (!pos) continue;
             const el = getEl();
             if (!el) continue;
-            el.style.right = "auto";
-            el.style.bottom = "auto";
+            limpiarGeometriaLayout(el);
+            const pos = layout[key];
+            if (!pos) continue;
+            aplicarGeometriaLayout(el, orientacion, key);
             el.style.display = pos.visible === false ? "none" : "";
             // El scale solo pisa el transform inline cuando el creador
             // realmente agrandó el elemento — así el resto (sin scale
@@ -710,8 +729,7 @@ export async function initEditorMode(orientacion) {
         el.dataset.editorEl = "1";
         el.style.left = `${pos.x}%`;
         el.style.top = `${pos.y}%`;
-        el.style.right = "auto";
-        el.style.bottom = "auto";
+        aplicarGeometriaLayout(el, orientacion, key);
         el.style.display = pos.visible === false ? "none" : "";
         aplicarTransformEditor(el, orientacion, key, pos.scale || 1);
 
@@ -771,17 +789,20 @@ export async function initEditorMode(orientacion) {
             if (event.target.closest(".editor-resize-handle")) return;
             event.preventDefault();
             el.setPointerCapture(event.pointerId);
+            // El CSS ubica el elemento por su left/top (ancla). Si está
+            // centrado con translate, el borde visible está desplazado; el
+            // offset se mide contra el ancla para que lo guardado coincida
+            // con lo que se agarró. aplicarPosicion ya lo acota al canvas.
+            const anchor = (LAYOUT_ANCHOR_OFFSET[orientacion] || {})[key] || { x: 0, y: 0 };
             const elRect = el.getBoundingClientRect();
-            const offsetXPct = ((event.clientX - elRect.left) / native.w) * 100;
-            const offsetYPct = ((event.clientY - elRect.top) / native.h) * 100;
-            const maxX = Math.max(0, 100 - (elRect.width / native.w) * 100);
-            const maxY = Math.max(0, 100 - (elRect.height / native.h) * 100);
+            const anclaX = elRect.left + elRect.width * anchor.x;
+            const anclaY = elRect.top + elRect.height * anchor.y;
+            const offsetXPct = ((event.clientX - anclaX) / native.w) * 100;
+            const offsetYPct = ((event.clientY - anclaY) / native.h) * 100;
 
             function onMove(moveEvent) {
-                const relX = (moveEvent.clientX / native.w) * 100 - offsetXPct;
-                const relY = (moveEvent.clientY / native.h) * 100 - offsetYPct;
-                state[key].x = Math.max(0, Math.min(maxX, relX));
-                state[key].y = Math.max(0, Math.min(maxY, relY));
+                state[key].x = (moveEvent.clientX / native.w) * 100 - offsetXPct;
+                state[key].y = (moveEvent.clientY / native.h) * 100 - offsetYPct;
                 aplicarPosicion(key);
             }
             function onUp() {
