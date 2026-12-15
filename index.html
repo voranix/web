@@ -162,41 +162,6 @@
     </div>
 </section>
 
-<!-- ================= PRÓXIMAMENTE: ERINEO ================= -->
-<section class="home-proximamente">
-    <div class="container">
-        <div class="proximamente-card reveal">
-            <div class="proximamente-media">
-                <div class="proximamente-media-frame">
-                    <img id="erineo-poster-img" src="/imagenes/erineo-poster.webp" alt="Póster de Erineo: 3 semanas. Una venganza. Un evento hardcore de Minecraft de VORANIX Studio." class="proximamente-poster">
-                    <div id="erineo-player" class="proximamente-player hidden"></div>
-                    <button type="button" id="erineo-trailer-btn" class="proximamente-trailer-btn">
-                        <i class="fas fa-play"></i> Ver trailer
-                    </button>
-                </div>
-                <p id="erineo-trailer-note" class="proximamente-trailer-note hidden">El trailer todavía no está disponible. ¡Vuelve pronto!</p>
-            </div>
-
-            <div class="proximamente-info">
-                <div class="hero-eyebrow"><span></span>POSTULACIONES CERRADAS</div>
-                <h2>Erineo</h2>
-                <p class="proximamente-desc">Un evento hardcore de Minecraft: 3 semanas, una venganza. Construcción, supervivencia y comunidad en un mundo que vamos a armar junto a ustedes.</p>
-
-                <div class="erineo-closed">
-                    <i class="fas fa-flag-checkered"></i>
-                    <div>
-                        <strong>Postulaciones cerradas</strong>
-                        <span>Ya tenemos a nuestros participantes. Seguí nuestro Discord para no perderte las novedades de Erineo.</span>
-                    </div>
-                </div>
-
-                <a href="/pages/erineo.html" class="proximamente-more">Más sobre Erineo <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-    </div>
-</section>
-
 <!-- ================= INSTAGRAM ================= -->
 <section class="instagram-section container reveal">
     <h2>Últimas Publicaciones</h2>
@@ -512,66 +477,7 @@ async function loadLive() {
 loadLive();
 </script>
 
-<script type="module">
-// Link del video promocional (acepta YouTube/Shorts, X o un mp4 directo).
-const ERINEO_TRAILER_URL = "https://youtube.com/shorts/fdCceVN-YGI?si=YBtwowAXRkSCXZPH";
 
-function youtubeEmbedId(url) {
-    const match = String(url || "").match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{6,})/);
-    return match ? match[1] : null;
-}
-
-function esUrlX(url) {
-    return /^https?:\/\/(www\.)?(x\.com|twitter\.com)\//.test(String(url || "").trim());
-}
-
-// X no expone un archivo reproducible directamente: usa su propio embed, que
-// se carga solo cuando hace falta (al tocar "Ver trailer").
-let twitterWidgetsPromise = null;
-function cargarTwitterWidgets() {
-    if (twitterWidgetsPromise) return twitterWidgetsPromise;
-    twitterWidgetsPromise = new Promise((resolve) => {
-        if (window.twttr?.widgets) { resolve(); return; }
-        const script = document.createElement("script");
-        script.src = "https://platform.twitter.com/widgets.js";
-        script.async = true;
-        script.onload = () => resolve();
-        script.onerror = () => resolve();
-        document.head.appendChild(script);
-    });
-    return twitterWidgetsPromise;
-}
-
-const posterImgEl = document.getElementById("erineo-poster-img");
-const playerEl = document.getElementById("erineo-player");
-const trailerBtnEl = document.getElementById("erineo-trailer-btn");
-const trailerNoteEl = document.getElementById("erineo-trailer-note");
-
-trailerBtnEl?.addEventListener("click", () => {
-    if (!ERINEO_TRAILER_URL) {
-        trailerNoteEl?.classList.remove("hidden");
-        return;
-    }
-    const ytId = youtubeEmbedId(ERINEO_TRAILER_URL);
-    playerEl.classList.toggle("is-tweet", esUrlX(ERINEO_TRAILER_URL));
-    if (ytId) {
-        playerEl.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" title="Trailer de Erineo" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>`;
-    } else if (esUrlX(ERINEO_TRAILER_URL)) {
-        playerEl.innerHTML = `<blockquote class="twitter-tweet" data-media-max-width="560"><a href="${ERINEO_TRAILER_URL}"></a></blockquote>`;
-        cargarTwitterWidgets().then(() => window.twttr?.widgets?.load(playerEl));
-    } else {
-        playerEl.innerHTML = `<video src="${ERINEO_TRAILER_URL}" controls autoplay playsinline></video>`;
-    }
-    // Los Shorts son verticales (9:16): el recuadro toma esa proporción.
-    const esShort = /youtube\.com\/shorts\//.test(ERINEO_TRAILER_URL);
-    playerEl.classList.toggle("is-vertical", esShort);
-    playerEl.style.aspectRatio = esShort ? "9 / 16" : "";
-    posterImgEl?.classList.add("hidden");
-    trailerBtnEl.classList.add("hidden");
-    trailerNoteEl?.classList.add("hidden");
-    playerEl.classList.remove("hidden");
-});
-</script>
 <script type="module" src="/assets/js/report-bug.js"></script>
 </body>
 </html>
