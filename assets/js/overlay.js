@@ -528,7 +528,7 @@ export function initCustomLayout(orientacion) {
             // .show del CSS.
             if (pos.scale && pos.scale !== 1) {
                 const base = (LAYOUT_BASE_TRANSFORM[orientacion] || {})[key] || "";
-                el.style.transformOrigin = "top left";
+                el.style.transformOrigin = origenTransformLayout(orientacion, key);
                 el.style.transform = `${base} scale(${pos.scale})`.trim();
             }
             el.style.left = `${pos.x}%`;
@@ -567,9 +567,17 @@ export function initCustomLayout(orientacion) {
 
 const EDITOR_EMPTY_LABELS = { sponsors: "Sin sponsors todavía", codigos: "Sin códigos todavía" };
 
+// El scale se aplica desde el mismo punto que usa el cálculo de límites
+// (LAYOUT_ANCHOR_OFFSET): así un elemento agrandado crece hacia el lado
+// correcto y no se sale del canvas.
+function origenTransformLayout(orientacion, key) {
+    const a = (LAYOUT_ANCHOR_OFFSET[orientacion] || {})[key] || { x: 0, y: 0 };
+    return `${a.x * 100}% ${a.y * 100}%`;
+}
+
 function aplicarTransformEditor(el, orientacion, key, scale) {
     const base = (LAYOUT_BASE_TRANSFORM[orientacion] || {})[key] || "";
-    el.style.transformOrigin = "top left";
+    el.style.transformOrigin = origenTransformLayout(orientacion, key);
     el.style.transform = scale && scale !== 1 ? `${base} scale(${scale})`.trim() : base;
 }
 
@@ -822,22 +830,27 @@ export async function initEditorMode(orientacion) {
             event.preventDefault();
             event.stopPropagation();
             handles[key].setPointerCapture(event.pointerId);
+            // El punto de anclaje no se mueve al escalar (es el origen del
+            // scale). La esquina inferior derecha se mide contra él: el
+            // nuevo scale es proporcional a esa distancia, así el elemento
+            // sigue al puntero sin saltos y sin importar dónde se agarró.
+            const anchor = (LAYOUT_ANCHOR_OFFSET[orientacion] || {})[key] || { x: 0, y: 0 };
             const elRect = el.getBoundingClientRect();
-            const scaleActual = state[key].scale || 1;
-            const naturalW = elRect.width / scaleActual;
-            const naturalH = elRect.height / scaleActual;
-            const anchorX = elRect.left;
-            const anchorY = elRect.top;
+            const fx = elRect.left + elRect.width * anchor.x;
+            const fy = elRect.top + elRect.height * anchor.y;
+            const refX = elRect.right;
+            const refY = elRect.bottom;
+            const distX0 = refX - fx;
+            const distY0 = refY - fy;
+            const escalaInicial = state[key].scale || 1;
 
             function onMove(moveEvent) {
-                const distX = moveEvent.clientX - anchorX;
-                const distY = moveEvent.clientY - anchorY;
-                const nuevaEscala = Math.max(distX / naturalW, distY / naturalH);
-                // Si el elemento medía 0 en el momento de agarrar el handle
-                // (carrera rara con el layout), la división da NaN/Infinity y
-                // Math.min/max lo propaga — un scale inválido hace que el
-                // elemento directamente desaparezca (CSS ignora scale(NaN)).
-                // Mejor quedarse en el tamaño normal que guardar algo roto.
+                const rx = distX0 !== 0 ? (moveEvent.clientX - fx) / distX0 : 1;
+                const ry = distY0 !== 0 ? (moveEvent.clientY - fy) / distY0 : 1;
+                const nuevaEscala = escalaInicial * Math.max(rx, ry);
+                // Si algo queda inválido (medida 0, división por cero), se
+                // conserva el tamaño normal: CSS ignora scale(NaN) y el
+                // elemento desaparecería.
                 state[key].scale = Number.isFinite(nuevaEscala) ? Math.max(1, Math.min(3, nuevaEscala)) : 1;
                 aplicarPosicion(key);
             }
