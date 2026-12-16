@@ -51,6 +51,7 @@
 
 <!-- ================= HERO ================= -->
 <header class="header header-home">
+    <canvas id="hero-sphere" class="hero-sphere" aria-hidden="true"></canvas>
     <div class="hero-bg-grid"></div>
     <span class="hero-orb hero-orb-1" aria-hidden="true"></span>
     <span class="hero-orb hero-orb-2" aria-hidden="true"></span>
@@ -94,6 +95,10 @@
         <div class="hero-eyebrow hero-in"><span></span>COMUNIDAD GAMER LATINA</div>
         <h1 class="hero-in">VORANIX</h1>
         <p class="hero-in">JUEGA &bull; CONECTA &bull; EVOLUCIONA</p>
+        <canvas id="hero-wave" class="hero-wave" aria-hidden="true"></canvas>
+        <button type="button" id="hero-audio-toggle" class="hero-audio hero-in" data-estado="off">
+            <i class="fas fa-music"></i> <span>Música: off</span>
+        </button>
         <div class="header-buttons hero-in">
             <a href="/pages/contacto.html" class="btn"><i class="fas fa-bolt"></i> Únete</a>
             <a href="/pages/rosters.html" class="btn btn-ghost">Ver Rosters</a>
@@ -261,6 +266,10 @@
 </footer>
 
 <script src="/assets/js/nav.js"></script>
+<script type="module">
+import { iniciarHero } from "/assets/js/hero-fx.js";
+iniciarHero();
+</script>
 <script src="/assets/js/reveal.js"></script>
 
 <script type="module">
