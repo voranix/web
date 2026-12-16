@@ -108,15 +108,17 @@ export function iniciarEsfera(canvas, caption) {
     redimensionar();
     window.addEventListener("resize", redimensionar);
 
-    canvas.addEventListener("pointerenter", () => {
-        encima = true;
-        caption?.classList.add("is-visible");
-    });
-    canvas.addEventListener("pointerleave", () => {
+    // Solo cuenta como "encima" cuando el mouse está dentro de la esfera,
+    // no en todo el recuadro del canvas.
+    function salirDeEsfera() {
+        if (!encima) return;
         encima = false;
         dispersionObjetivo = 0;
         ultimoX = ultimoY = null;
         caption?.classList.remove("is-visible");
+    }
+    canvas.addEventListener("pointerleave", () => {
+        salirDeEsfera();
         objetivoX = objetivoY = 0;
     });
     canvas.addEventListener("pointermove", (e) => {
@@ -124,7 +126,16 @@ export function iniciarEsfera(canvas, caption) {
         const px = e.clientX - r.left, py = e.clientY - r.top;
         objetivoX = (px / r.width - 0.5) * 2;
         objetivoY = (py / r.height - 0.5) * 2;
-        if (ultimoX !== null) velocidadMouse += Math.hypot(px - ultimoX, py - ultimoY);
+        const cx = w / 2 + mx * 14, cy = h / 2 + my * 14;
+        const radio = Math.min(w, h) * 0.34;
+        const dentro = Math.hypot(px - cx, py - cy) <= radio;
+        if (dentro && !encima) {
+            encima = true;
+            caption?.classList.add("is-visible");
+        } else if (!dentro) {
+            salirDeEsfera();
+        }
+        if (ultimoX !== null && encima) velocidadMouse += Math.hypot(px - ultimoX, py - ultimoY);
         ultimoX = px;
         ultimoY = py;
     });
