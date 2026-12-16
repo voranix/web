@@ -24,7 +24,7 @@ export function iniciarEsfera(canvas, caption) {
             fase: Math.random() * Math.PI * 2,
             velocidad: 0.6 + Math.random() * 1.4,
             // Un 9% de los puntos destella con más fuerza.
-            destello: Math.random() < 0.09,
+            destello: Math.random() < 0.05,
             color: COLORES[Math.floor(Math.random() * COLORES.length)]
         });
     }
@@ -81,12 +81,21 @@ export function iniciarEsfera(canvas, caption) {
             if (p.destello) {
                 const pico = Math.pow(Math.max(0, Math.sin(tiempo * 0.0009 * p.velocidad + p.fase * 3)), 10);
                 brillo += pico * 0.7;
-                tam += pico * 2.2;
-                if (pico > 0.2) {
-                    // Halo suave alrededor del destello.
-                    ctx.fillStyle = `rgba(${p.color[0]},${p.color[1]},${p.color[2]},${0.12 * pico})`;
+                if (pico > 0.15) {
+                    // Destello en forma de estrella de 4 puntas.
+                    const largo = tam * (2.5 + pico * 5);
+                    const ancho = tam * 0.35;
+                    ctx.fillStyle = `rgba(${p.color[0]},${p.color[1]},${p.color[2]},${0.55 * pico})`;
                     ctx.beginPath();
-                    ctx.arc(px, py, tam * 4, 0, Math.PI * 2);
+                    ctx.moveTo(px, py - largo);
+                    ctx.lineTo(px + ancho, py - ancho);
+                    ctx.lineTo(px + largo, py);
+                    ctx.lineTo(px + ancho, py + ancho);
+                    ctx.lineTo(px, py + largo);
+                    ctx.lineTo(px - ancho, py + ancho);
+                    ctx.lineTo(px - largo, py);
+                    ctx.lineTo(px - ancho, py - ancho);
+                    ctx.closePath();
                     ctx.fill();
                 }
             }
@@ -104,7 +113,7 @@ export function iniciarEsfera(canvas, caption) {
     function cuadro(tiempo) {
         const dt = ultimoT === null ? 0 : Math.min(50, tiempo - ultimoT);
         ultimoT = tiempo;
-        reloj += dt * (encima ? 0.3 : 1);
+        reloj += dt * (encima ? 0.1 : 1);
         angulo += encima ? 0.0008 : 0.0022;
         mx += (objetivoX - mx) * 0.05;
         my += (objetivoY - my) * 0.05;
