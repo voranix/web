@@ -1492,10 +1492,36 @@ const sections = {
 
 const NAV_GROUPS = [
     { label: "Inicio", keys: ["dashboard", "comunicados", "tablero"] },
-    { label: "Esports", keys: ["rivals", "juegos", "valorant", "fifa", "actividadValorant", "actividadFifa"] },
-    { label: "Comunidad y Contenido", keys: ["streamers", "streamersMetricas", "influencers", "staff", "proyectos", "erineoParticipantes", "patrocinadores"] },
-    { label: "Sistema", keys: ["mensajes", "reportes", "overlay", "users"] }
+    { label: "Campeonatos y equipos", keys: ["rivals", "juegos", "valorant", "fifa", "actividadValorant", "actividadFifa"] },
+    { label: "Personas y contenido", keys: ["streamers", "streamersMetricas", "influencers", "staff", "proyectos", "erineoParticipantes", "patrocinadores"] },
+    { label: "Mensajes y configuración", keys: ["mensajes", "reportes", "overlay", "users"] }
 ];
+
+// Una frase en lenguaje simple: qué se hace en cada sección. Se muestra
+// arriba de cada pantalla para que cualquiera sepa para qué sirve sin
+// tener que adivinar.
+const SECTION_HELP = {
+    dashboard: "Tu resumen del día: lo pendiente, los próximos eventos y lo último que se cambió.",
+    comunicados: "Envía un aviso a un grupo de personas (por ejemplo, todo el staff o los streamers).",
+    tablero: "Lista de tareas del equipo: qué falta, quién lo hace y para cuándo.",
+    rivals: "Campeonato Rivals: puntos de cada equipo y actividades de la temporada.",
+    juegos: "Juegos que se muestran en la página.",
+    valorant: "Jugadores del equipo de Valorant. Para agregar uno, usa Agregar.",
+    fifa: "Jugadores del equipo de FIFA. Para agregar uno, usa Agregar.",
+    actividadValorant: "Partidas y torneos de Valorant que aparecen en la página.",
+    actividadFifa: "Partidas y torneos de FIFA que aparecen en la página.",
+    streamers: "Streamers que aparecen en la página, con su foto y sus redes.",
+    streamersMetricas: "Números de los streamers (seguidores, visitas, etc.).",
+    influencers: "Influencers que aparecen en la página.",
+    staff: "Personas del equipo que aparecen en la página Staff. Indica quién responde a quién.",
+    proyectos: "Proyectos y eventos que se muestran en la página Proyectos.",
+    erineoParticipantes: "Participantes de Erineo que aparecen en su página.",
+    patrocinadores: "Marcas que patrocinan VORANIX. Aparecen en la pantalla en vivo y en la página.",
+    mensajes: "Mensajes que llegan desde el formulario de contacto.",
+    reportes: "Errores que reportan las personas que usan la página.",
+    overlay: "Lo que se ve en la pantalla de transmisión: textos, códigos y comandos.",
+    users: "Cuentas que pueden entrar al sitio y qué puede hacer cada una."
+};
 
 // Icono + nombre corto para el nav lateral (compacto). Si una key no está
 // acá, se usa sections[key].label completo como fallback.
@@ -1505,21 +1531,21 @@ const NAV_META = {
     tablero: { icon: "🗒️", short: "Tablero" },
     rivals: { icon: "⚔️", short: "Rivals" },
     juegos: { icon: "🎮", short: "Juegos" },
-    valorant: { icon: "🔫", short: "Valorant A" },
+    valorant: { icon: "🔫", short: "Equipo Valorant" },
     fifa: { icon: "⚽", short: "FIFA" },
-    actividadValorant: { icon: "📅", short: "Torneos Val. A" },
-    actividadFifa: { icon: "📅", short: "Torneos FIFA" },
+    actividadValorant: { icon: "📅", short: "Partidas Valorant" },
+    actividadFifa: { icon: "📅", short: "Partidas FIFA" },
     streamers: { icon: "📺", short: "Streamers" },
-    streamersMetricas: { icon: "📊", short: "Métricas" },
+    streamersMetricas: { icon: "📊", short: "Estadísticas" },
     influencers: { icon: "⭐", short: "Influencers" },
     staff: { icon: "🛡️", short: "Staff" },
     proyectos: { icon: "📁", short: "Proyectos" },
     erineoParticipantes: { icon: "🧑‍🤝‍🧑", short: "Erineo" },
-    patrocinadores: { icon: "🤝", short: "Sponsors" },
+    patrocinadores: { icon: "🤝", short: "Patrocinadores" },
     mensajes: { icon: "✉️", short: "Mensajes" },
-    reportes: { icon: "🐞", short: "Reportes" },
-    overlay: { icon: "🖥️", short: "Overlay" },
-    users: { icon: "👤", short: "Usuarios" }
+    reportes: { icon: "🐞", short: "Errores reportados" },
+    overlay: { icon: "🖥️", short: "Pantalla en vivo" },
+    users: { icon: "👤", short: "Cuentas de acceso" }
 };
 
 // Colecciones cuyas altas recientes se resumen en el dashboard de bienvenida.
@@ -1715,7 +1741,7 @@ function buildNav(){
 
     const navButton = (key) => {
         const meta = NAV_META[key] || {};
-        const label = key === "users" ? "Usuarios" : (meta.short || sections[key].label);
+        const label = key === "users" ? "Cuentas de acceso" : (meta.short || sections[key].label);
         return `<button type="button" data-section="${key}" class="${key === currentSection ? "active" : ""}"><span class="nav-icon">${meta.icon || "•"}</span>${label}</button>`;
     };
 
@@ -1858,7 +1884,8 @@ function renderCrudSection(section){
 <div class="section-head">
     <div>
         <h2>${section.label}</h2>
-        <p class="muted">Los cambios se sincronizan en tiempo real con Firestore.</p>
+        <p class="muted">${escapeHtml(SECTION_HELP[currentSection] || "Los cambios se guardan solos y se ven al instante en la página.")}</p>
+        <p class="muted" style="font-size:12px;">Los cambios se guardan solos y se ven al instante en la página.</p>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
         ${currentSection === "proyectos" ? '<button class="btn secondary" type="button" id="migrar-accesos-btn">Migrar Accesos antiguos → Proyectos</button>' : ""}
@@ -2181,6 +2208,17 @@ async function renderDashboardSection(){
     <div>
         <h2>Hola, ${escapeHtml(displayName)} 👋</h2>
         <p class="muted" style="text-transform:capitalize;">${escapeHtml(fechaLarga)}</p>
+    </div>
+</div>
+<div class="panel" style="padding:18px 20px;margin-bottom:18px;">
+    <h3 style="margin-bottom:12px;">¿Qué querés hacer hoy?</h3>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" type="button" data-section="comunicados">📣 Enviar un aviso</button>
+        <button class="btn secondary" type="button" data-section="staff">🛡️ Actualizar el staff</button>
+        <button class="btn secondary" type="button" data-section="patrocinadores">🤝 Agregar un patrocinador</button>
+        <button class="btn secondary" type="button" data-section="proyectos">📁 Agregar un proyecto o evento</button>
+        <button class="btn secondary" type="button" data-section="overlay">🖥️ Cambiar la pantalla en vivo</button>
+        <button class="btn secondary" type="button" data-section="mensajes">✉️ Ver mensajes</button>
     </div>
 </div>
 <div class="dashboard-grid">
@@ -6521,6 +6559,12 @@ nav.addEventListener("click", (event) => {
     }
     const button = event.target.closest("[data-section]");
     if(button) selectSection(button.dataset.section);
+});
+
+// Accesos directos del Inicio ("¿Qué querés hacer hoy?"): mismos destinos que el menú.
+content.addEventListener("click", (event) => {
+    const atajo = event.target.closest("[data-section]");
+    if(atajo) selectSection(atajo.dataset.section);
 });
 
 content.addEventListener("click", async (event) => {
