@@ -1403,9 +1403,11 @@ const sections = {
     staff: {
         label: "Staff",
         collection: "staff",
+        note: "En la página Staff se muestra como árbol: \"Reporta a\" debe ser el nombre exacto de la persona a cargo (vacío = nivel superior).",
         fields: [
             ["nombre", "Nombre", "text"],
             ["cargo", "Cargo", "text"],
+            ["reportaA", "Reporta a (nombre exacto)", "text"],
             ["foto", "Imagen", "image"],
             ["instagram", "Instagram", "url"],
             ["twitter", "Twitter/X", "url"],

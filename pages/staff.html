@@ -71,7 +71,7 @@
         <span class="accent-line"></span>
         <p>Conocé a quienes hacen posible VORANIX día a día</p>
     </div>
-    <div class="roster-grid" id="staff-grid">
+    <div class="staff-tree" id="staff-grid">
         <p class="loading"><i class="fas fa-spinner fa-spin" style="margin-right:8px;color:var(--morado);"></i>Cargando staff...</p>
     </div>
 </section>
@@ -133,22 +133,45 @@ function assetUrl(path) {
     return /^https?:\/\//.test(path) || path.startsWith("/") ? path : "/" + path;
 }
 
-function renderStaff(member, i) {
+// Árbol del staff (sin fotos): cada miembro puede indicar en "reportaA" el
+// nombre exacto de a quién responde. Quien no tenga "reportaA" (o apunte a
+// alguien que no existe) queda como raíz. Un miembro solo aparece una vez,
+// y los ciclos se cortan para que la página nunca se rompa.
+function nodoStaff(member) {
     const redes = [
         member.instagram ? `<a href="${escapeHtml(member.instagram)}" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>` : "",
         member.twitter ? `<a href="${escapeHtml(member.twitter)}" target="_blank" rel="noopener" title="Twitter/X"><i class="fab fa-twitter"></i></a>` : "",
         member.discord ? `<a href="${escapeHtml(member.discord)}" target="_blank" rel="noopener" title="Discord"><i class="fab fa-discord"></i></a>` : ""
     ].filter(Boolean).join("");
-
     return `
-<div class="card fade-up" style="animation-delay:${i * 0.04}s">
-    <img src="${assetUrl(member.foto) || '/imagenes/logo.jpg'}" alt="${escapeHtml(member.nombre) || 'Staff'}" onerror="this.src='/imagenes/logo.jpg'">
-    <div class="card-body">
-        <h3>${escapeHtml(member.nombre) || "Staff"}</h3>
-        <p class="games"><i class="fas fa-user-shield" style="margin-right:6px;color:var(--morado);"></i>${escapeHtml(member.cargo) || "Staff VORANIX"}</p>
-        ${redes ? `<div class="staff-socials">${redes}</div>` : ""}
-    </div>
+<div class="staff-node-card">
+    <h3>${escapeHtml(member.nombre) || "Staff"}</h3>
+    <p class="staff-node-cargo">${escapeHtml(member.cargo) || "Staff VORANIX"}</p>
+    ${redes ? `<div class="staff-socials">${redes}</div>` : ""}
 </div>`;
+}
+
+function renderArbol(lista, visitados) {
+    return lista.map(member => {
+        visitados.add(member.id);
+        const hijos = lista.filter(m => !visitados.has(m.id) && m.reportaA === member.nombre);
+        return `
+<li>
+    ${nodoStaff(member)}
+    ${hijos.length ? `<ul>${renderArbol(hijos, visitados)}</ul>` : ""}
+</li>`;
+    }).join("");
+}
+
+function construirArbol(list) {
+    const nombres = new Set(list.map(m => m.nombre));
+    const raices = list.filter(m => !m.reportaA || !nombres.has(m.reportaA));
+    const visitados = new Set();
+    let html = `<ul class="staff-root">${renderArbol(raices, visitados)}</ul>`;
+    // Miembros que quedaron fuera (ciclo entre ellos): se listan aparte.
+    const sueltos = list.filter(m => !visitados.has(m.id));
+    if (sueltos.length) html += `<ul class="staff-root">${renderArbol(sueltos, visitados)}</ul>`;
+    return html;
 }
 
 async function loadStaff() {
@@ -159,7 +182,7 @@ async function loadStaff() {
             .filter(item => item.activo !== false)
             .sort((a, b) => String(a.nombre || "").localeCompare(String(b.nombre || "")));
         grid.innerHTML = list.length
-            ? list.map(renderStaff).join("")
+            ? construirArbol(list)
             : `<p class="loading">Aún no hay miembros del staff publicados.</p>`;
     } catch (e) {
         console.error(e);

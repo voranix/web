@@ -1747,3 +1747,26 @@ section h2 { position: relative; }
 .erineo-dato strong { display: block; color: #fff; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
 .erineo-dato span { display: block; color: var(--gris); font-size: 13px; line-height: 1.6; }
 @media (max-width: 768px) { .erineo-datos-grid { grid-template-columns: 1fr; } }
+
+/* ==================== STAFF: ÁRBOL (sin fotos) ==================== */
+.staff-tree { overflow-x: auto; padding: 8px 0 24px; }
+.staff-tree ul { list-style: none; display: flex; justify-content: center; gap: 24px; position: relative; padding-top: 28px; margin: 0; }
+.staff-tree ul.staff-root { padding-top: 0; }
+.staff-tree li { position: relative; display: flex; flex-direction: column; align-items: center; padding: 28px 10px 0; }
+/* Conectores: línea vertical hacia el padre y horizontal entre hermanos */
+.staff-tree li::before, .staff-tree li::after {
+    content: ""; position: absolute; top: 0; width: 50%; height: 28px; border-top: 2px solid rgba(123,44,255,0.45);
+}
+.staff-tree li::before { right: 50%; }
+.staff-tree li::after { left: 50%; border-left: 2px solid rgba(123,44,255,0.45); }
+.staff-tree li:first-child::before, .staff-tree li:last-child::after { border-color: transparent; }
+.staff-tree li:only-child::after, .staff-tree li:only-child::before { display: none; }
+.staff-tree ul.staff-root > li::before, .staff-tree ul.staff-root > li::after { display: none; }
+.staff-node-card {
+    background: var(--card); border: 1px solid rgba(123,44,255,0.35); border-radius: var(--r-md);
+    padding: 14px 18px; text-align: center; min-width: 170px; transition: border-color .3s, box-shadow .3s;
+}
+.staff-node-card:hover { border-color: var(--rosa); box-shadow: 0 10px 28px var(--rosa-glow); }
+.staff-node-card h3 { font-size: 14px; letter-spacing: 1px; margin-bottom: 4px; color: #fff; }
+.staff-node-cargo { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--celeste); margin: 0; }
+.staff-node-card .staff-socials { margin-top: 8px; }
