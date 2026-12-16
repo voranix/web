@@ -8,3 +8,4 @@ scripts/resultado.json
 scripts/resultado-import.json
 scripts/access-emails.csv
 scripts/resultado-acceso.json
+scripts/storage-huerfanos.json
