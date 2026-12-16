@@ -127,11 +127,14 @@ export function iniciarEsfera(canvas, caption) {
         ultimoX = ultimoY = null;
         caption?.classList.remove("is-visible");
     }
-    canvas.addEventListener("pointerleave", () => {
+    // Los eventos se escuchan en el contenedor del hero, no en el canvas:
+    // el texto y los botones están encima del canvas y se quedarían con el mouse.
+    const zona = canvas.closest(".header") || canvas.parentElement;
+    zona.addEventListener("pointerleave", () => {
         salirDeEsfera();
         objetivoX = objetivoY = 0;
     });
-    canvas.addEventListener("pointermove", (e) => {
+    zona.addEventListener("pointermove", (e) => {
         const r = canvas.getBoundingClientRect();
         const px = e.clientX - r.left, py = e.clientY - r.top;
         objetivoX = (px / r.width - 0.5) * 2;
