@@ -303,7 +303,7 @@ exports.limpiarReportesAntiguos = onSchedule(
 );
 
 // ---------------------------------------------------------------------
-// actualizarEnVivo: corre cada 5 minutos y marca en streamers/influencers
+// actualizarEnVivo: corre cada 10 minutos y marca en streamers/influencers
 // quién está transmitiendo ahora mismo (Twitch/Kick/TikTok). Escribe directo
 // con el Admin SDK, no pasa por firestore.rules.
 //
@@ -1071,7 +1071,7 @@ async function obtenerVideosTiktok(openId, clientId, clientSecret) {
 
 exports.actualizarEnVivo = onSchedule(
     {
-        schedule: "every 5 minutes",
+        schedule: "every 10 minutes",
         secrets: [
             TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET, YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET,
             KICK_CLIENT_ID, KICK_CLIENT_SECRET, TIKTOK_CLIENT_ID, TIKTOK_CLIENT_SECRET
@@ -1142,7 +1142,7 @@ exports.actualizarEnVivo = onSchedule(
 
                 // "juegos frecuentes" (solo streamers, no influencers): cada vez que
                 // este chequeo lo encuentra en vivo en Twitch jugando algo, le suma
-                // 5 minutos (el intervalo del scheduler) al juego correspondiente.
+                // 10 minutos (el intervalo del scheduler) al juego correspondiente.
                 // Es una aproximación, no un cronómetro exacto, pero alcanza para
                 // mostrar "a qué juega más seguido" sin pedirle nada al streamer.
                 const debeActualizarJuegos = coleccion === "streamers" && plataforma === "twitch" && !!juegoActual;
