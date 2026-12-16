@@ -64,7 +64,12 @@ export function iniciarEsfera(canvas, caption) {
             // Dispersión: cada punto se aleja del centro con su propio ritmo,
             // así la esfera se "expande" de forma orgánica, no como un bloque.
             const empuje = dispersion * (0.35 + 0.35 * (0.5 + 0.5 * Math.sin(tiempo * 0.002 * p.velocidad + p.fase)));
-            const k = 1 + empuje;
+            // Ondas: una ola recorre la superficie y deforma levemente el radio,
+            // así la esfera no se ve como un bloque rígido. Con el mouse encima,
+            // la ola se hace más grande.
+            const ola = Math.sin(y * 4.2 + tiempo * 0.0011) * 0.045
+                      + Math.sin(x * 3.1 - tiempo * 0.0007 + p.fase * 0.05) * 0.03;
+            const k = 1 + empuje + ola * (1 + dispersion * 2);
             const px = cx + x * radio * k;
             const py = cy + y * radio * k;
 
@@ -94,14 +99,19 @@ export function iniciarEsfera(canvas, caption) {
         }
     }
 
+    // Reloj propio: con el mouse encima avanza más lento (cámara lenta).
+    let reloj = 0, ultimoT = null;
     function cuadro(tiempo) {
+        const dt = ultimoT === null ? 0 : Math.min(50, tiempo - ultimoT);
+        ultimoT = tiempo;
+        reloj += dt * (encima ? 0.3 : 1);
         angulo += encima ? 0.0008 : 0.0022;
         mx += (objetivoX - mx) * 0.05;
         my += (objetivoY - my) * 0.05;
         // La velocidad del mouse agrega un empujón extra que se apaga solo.
         velocidadMouse *= 0.9;
-        if (encima) dispersionObjetivo = 0.22 + Math.min(0.35, velocidadMouse * 0.02);
-        dibujar(tiempo);
+        if (encima) dispersionObjetivo = 0.45 + Math.min(0.35, velocidadMouse * 0.02);
+        dibujar(reloj);
         raf = requestAnimationFrame(cuadro);
     }
 
