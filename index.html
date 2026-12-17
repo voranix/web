@@ -96,7 +96,6 @@
         <p class="hero-in">JUEGA &bull; CONECTA &bull; EVOLUCIONA</p>
         <div class="header-buttons hero-in">
             <a href="/pages/contacto.html" class="btn-hud btn-hud-primary">Únete <i class="fas fa-arrow-right"></i></a>
-            <a href="/pages/rosters.html" class="btn-hud">Explorar rosters</a>
         </div>
     </div>
     <div class="hero-scroll">Scroll</div>
@@ -106,7 +105,9 @@
 <!-- Siempre visible: arranca en estado "offline" (nadie transmitiendo) y
      el script la actualiza a "en vivo" (video + chat) si encuentra algún
      streamer con enVivo:true. -->
-<section class="home-live-section container is-offline" id="home-live-section">
+<div class="home-duo">
+<div class="home-duo-live">
+<section class="home-live-section is-offline" id="home-live-section">
     <h2><i class="fas fa-satellite-dish" style="margin-right:10px;color:#ff2d55;"></i>En Vivo Ahora</h2>
     <div class="home-live-wrap">
         <div class="home-live-main">
@@ -132,9 +133,10 @@
         <div class="home-live-thumbs" id="home-live-thumbs"></div>
     </div>
 </section>
+</div>
 
 <!-- ================= SOBRE NOSOTROS ================= -->
-<section class="about-home">
+<div class="home-duo-about about-home">
     <div class="container">
         <div class="about-grid">
             <div class="about-left reveal">
@@ -160,7 +162,8 @@
             </div>
         </div>
     </div>
-</section>
+</div>
+</div>
 
 <!-- ================= INSTAGRAM ================= -->
 <section class="instagram-section container reveal">
