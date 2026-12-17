@@ -1,5 +1,6 @@
 // Reveal-on-scroll: agrega .is-visible a .reveal/.reveal-stagger cuando entran
-// en viewport, y anima los contadores [data-count-to] una sola vez.
+// en viewport y lo quita al salir, así se repite al subir y bajar.
+// Anima los contadores [data-count-to] cada vez que entran.
 (function () {
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var revealTargets = document.querySelectorAll(".reveal, .reveal-stagger");
@@ -33,12 +34,16 @@
         return;
     }
 
+    // Las animaciones se repiten al bajar y al subir: al entrar al viewport
+    // aparecen, y al salir vuelven a su estado inicial para entrar de nuevo.
     var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-visible");
-            if (entry.target.hasAttribute("data-count-to")) runCounter(entry.target);
-            io.unobserve(entry.target);
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                if (entry.target.hasAttribute("data-count-to")) runCounter(entry.target);
+            } else if (entry.target.classList.contains("reveal") || entry.target.classList.contains("reveal-stagger")) {
+                entry.target.classList.remove("is-visible");
+            }
         });
     }, { threshold: 0.15, rootMargin: "0px 0px -60px 0px" });
 
