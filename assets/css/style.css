@@ -774,7 +774,8 @@ body.erineo-modal-open { overflow:hidden; }
 .close:hover { color:#fff; }
 
 /* ================= CONTACTO ================= */
-.contact { padding:60px 0 40px; }
+.contact { padding:24px 0 60px; }
+.header-contacto .header-content { padding: 72px 24px 16px; }
 .contact-content { max-width:620px; margin:0 auto; }
 .input-group { margin-bottom:16px; }
 input, textarea, select { width:100%; padding:13px 16px; border-radius:var(--r-sm); border:1px solid var(--border); background:var(--card); color:#fff; font-family:var(--font); font-size:13px; transition:var(--ease); }
