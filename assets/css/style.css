@@ -1953,8 +1953,8 @@ section h2 { position: relative; }
     border-top:1px solid rgba(123,44,255,0.35); border-bottom:1px solid rgba(255,46,147,0.35);
     background:linear-gradient(90deg,rgba(123,44,255,0.10),rgba(255,46,147,0.08),rgba(34,211,238,0.06));
 }
-.vrx-track { display:flex; justify-content:space-between; align-items:center; width:100%; max-width:1400px; margin:0 auto; }
-.vrx-track span { font-family:'Orbitron',sans-serif; font-weight:800; font-size:clamp(26px,4.6vw,60px); line-height:1.2; display:inline-flex; }
+.vrx-track { display:flex; justify-content:space-between; align-items:center; width:100%; padding:0 clamp(12px,2vw,32px); box-sizing:border-box; }
+.vrx-track span { font-family:'Orbitron',sans-serif; font-weight:800; font-size:clamp(12px,1.35vw,22px); line-height:1.2; display:inline-flex; }
 .vrx-track b {
     font-weight:800; display:inline-block; color:#fff;
     animation:vrxOnda 2.4s ease-in-out infinite; animation-delay:calc(var(--d, 0) * 0.12s);
