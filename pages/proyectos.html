@@ -33,7 +33,6 @@
                         <button type="button" class="nav-dropdown-toggle active">Quiénes Somos <i class="fas fa-chevron-down"></i></button>
                         <ul class="nav-dropdown-menu">
                             <li><a href="/pages/nosotros.html">Nosotros</a></li>
-                            <li><a href="/pages/staff.html">Staff</a></li>
                             <li><a href="/pages/proyectos.html" class="active">Proyectos</a></li>
                         </ul>
                     </li>
@@ -62,39 +61,24 @@
     </div>
 </header>
 
-<section class="upcoming-projects container" id="upcoming-section" hidden>
-    <div class="upcoming-content">
-        <h2>Próximos proyectos</h2>
-        <p class="muted">Lo que se viene desde VORANIX</p>
-        <div class="upcoming-list" id="upcoming-list"></div>
+<section class="proy-lista container">
+    <div class="section-title">
+        <div class="section-label">Nuestra trayectoria</div>
+        <h2>Proyectos, eventos y torneos</h2>
+        <span class="accent-line"></span>
     </div>
-</section>
-
-<section class="proyecto-destacado container">
-    <article class="proyecto-destacado-card reveal">
-        <div class="proyecto-destacado-media">
-            <img src="/imagenes/erineo-poster.webp" alt="Póster de Erineo" loading="lazy">
-        </div>
-        <div class="proyecto-destacado-info">
-            <span class="proyecto-destacado-tag"><i class="fas fa-flag-checkered"></i> Evento · Postulaciones cerradas</span>
-            <h2>Erineo</h2>
-            <p>Un evento hardcore de Minecraft de VORANIX Studio: 3 semanas, una venganza, y un mundo que se construye entre todos sus participantes.</p>
-            <a href="/pages/erineo.html" class="btn"><i class="fas fa-arrow-right"></i> Ver más</a>
-        </div>
-    </article>
-</section>
-
-<section class="projects container">
-    <div class="projects-intro">
-        <div class="section-title">
-            <div class="section-label">Nuestra trayectoria</div>
-            <h2>Proyectos realizados</h2>
-            <span class="accent-line"></span>
-        </div>
-    </div>
-    <div class="timeline-projects" id="timeline-list">
-        <p class="loading"><i class="fas fa-spinner fa-spin" style="margin-right:8px;color:var(--morado);"></i>Cargando proyectos...</p>
-    </div>
+    <ol class="proy-list" id="proy-list">
+        <li class="proy-row reveal">
+            <div class="proy-media"><img src="/imagenes/erineo-poster.webp" alt="Póster de Erineo" loading="lazy"></div>
+            <div class="proy-body">
+                <span class="proy-tag"><i class="fas fa-flag-checkered"></i> Evento · Postulaciones cerradas</span>
+                <h3>Erineo</h3>
+                <p>Un evento hardcore de Minecraft de VORANIX Studio: 3 semanas, una venganza, y un mundo que se construye entre todos sus participantes.</p>
+            </div>
+            <a href="/pages/erineo.html" class="btn proy-btn">Ver más <i class="fas fa-arrow-right"></i></a>
+        </li>
+        <li class="proy-loading"><i class="fas fa-spinner fa-spin"></i> Cargando proyectos...</li>
+    </ol>
 </section>
 
 <footer class="footer">
@@ -115,7 +99,6 @@
         <div class="footer-col">
             <h4>Comunidad</h4>
             <a href="/pages/nosotros.html">Nosotros</a>
-            <a href="/pages/staff.html">Staff</a>
             <a href="/pages/reglamento.html">Reglamento</a>
             <a href="/pages/proyectos.html">Proyectos</a>
         </div>
@@ -156,68 +139,47 @@ function assetUrl(path) {
     return /^https?:\/\//.test(path) || path.startsWith("/") ? path : "/" + path;
 }
 
-const upcomingSection = document.getElementById("upcoming-section");
-const upcomingList = document.getElementById("upcoming-list");
-const timelineList = document.getElementById("timeline-list");
+const listaEl = document.getElementById("proy-list");
 
-// Si el proyecto trae un link propio (p. ej. una página dedicada al evento
-// como /pages/erineo.html), se usa ese; si no, se cae al detalle genérico.
+// Si el proyecto trae un link propio (p. ej. una página dedicada como
+// /pages/erineo.html), se usa ese; si no, se va al detalle genérico.
 function detalleHref(item) {
     const link = String(item.link || "").trim();
     if (link.startsWith("/") || /^https?:\/\//.test(link)) return link;
     return `/pages/proyecto.html?id=${encodeURIComponent(item.id)}`;
 }
 
-function renderUpcoming(item) {
+function renderFila(item) {
     const categoria = CATEGORIAS[item.categoria] || item.categoria || "";
+    const meta = [categoria, item.fecha].filter(Boolean).map(escapeHtml).join(" · ");
     return `
-<a class="upcoming-item" href="${escapeHtml(detalleHref(item))}">
-    ${item.img ? `<img class="upcoming-icon-img" src="${escapeHtml(assetUrl(item.img))}" alt="" onerror="this.remove()">` : '<i class="fas fa-rocket upcoming-icon"></i>'}
-    <div>
+<li class="proy-row">
+    <div class="proy-media">
+        ${item.img
+            ? `<img src="${escapeHtml(assetUrl(item.img))}" alt="${escapeHtml(item.titulo) || ""}" loading="lazy" onerror="this.parentElement.classList.add('sin-img'); this.remove()">`
+            : `<i class="fas fa-trophy"></i>`}
+    </div>
+    <div class="proy-body">
+        ${meta ? `<span class="proy-tag">${meta}</span>` : ""}
         <h3>${escapeHtml(item.titulo) || "Sin título"}</h3>
-        ${categoria || item.fecha ? `<p class="meta-chip">${[categoria, item.fecha].filter(Boolean).map(escapeHtml).join(" · ")}</p>` : ""}
         ${item.descripcion ? `<p>${escapeHtml(item.descripcion)}</p>` : ""}
     </div>
-</a>`;
-}
-
-function renderTimelineItem(item) {
-    const categoria = CATEGORIAS[item.categoria] || item.categoria || "";
-    return `
-<div class="timeline-item">
-    <span class="timeline-dot"></span>
-    <a class="timeline-content" href="${escapeHtml(detalleHref(item))}">
-        ${item.img ? `<img class="timeline-content-img" src="${escapeHtml(assetUrl(item.img))}" alt="" onerror="this.remove()">` : ""}
-        <div class="timeline-date">${[categoria, item.fecha].filter(Boolean).map(escapeHtml).join(" · ")}</div>
-        <h3>${escapeHtml(item.titulo) || "Sin título"}</h3>
-        ${item.descripcion ? `<p>${escapeHtml(item.descripcion)}</p>` : ""}
-    </a>
-</div>`;
+    <a href="${escapeHtml(detalleHref(item))}" class="btn proy-btn">Ver más <i class="fas fa-arrow-right"></i></a>
+</li>`;
 }
 
 async function loadProyectos() {
     try {
         const snapshot = await getDocs(query(collection(db, "proyectos"), where("publicarEnProyectos", "==", true)));
         const docs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-
-        const proximos = docs.filter(item => item.upcoming === true);
-        const realizados = docs.filter(item => item.upcoming !== true);
-
-        if (proximos.length) {
-            upcomingSection.hidden = false;
-            upcomingList.innerHTML = proximos.map(renderUpcoming).join("");
-        }
-
-        timelineList.innerHTML = realizados.length
-            ? realizados.map(renderTimelineItem).join("")
-            : `<p class="loading">Todavía no hay proyectos realizados.</p>`;
-
-        if (!docs.length) {
-            timelineList.innerHTML = `<p class="loading">Todavía no hay proyectos publicados.</p>`;
-        }
+        // Próximos primero, después los realizados.
+        const ordenados = [...docs.filter(i => i.upcoming === true), ...docs.filter(i => i.upcoming !== true)];
+        const filas = ordenados.map(renderFila).join("");
+        listaEl.querySelector(".proy-loading")?.remove();
+        listaEl.insertAdjacentHTML("beforeend", filas || `<li class="proy-loading">Todavía no hay proyectos publicados.</li>`);
     } catch (e) {
         console.error(e);
-        timelineList.innerHTML = `<p class="loading">No se pudieron cargar los proyectos.</p>`;
+        listaEl.innerHTML = `<li class="proy-loading">No se pudieron cargar los proyectos.</li>`;
     }
 }
 loadProyectos();
