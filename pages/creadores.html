@@ -536,12 +536,12 @@
         <div class="form-grid">
             <div class="field full">
                 <label>Comando(s)</label>
-                <input name="trigger" type="text" required placeholder="Ej: !hola, !discord">
+                <input autocomplete="off" name="trigger" type="text" required placeholder="Ej: !hola, !discord">
                 <span class="help">Separá varios con coma o espacio. Se detectan aunque el mensaje siga con más texto después.</span>
             </div>
             <div class="field">
                 <label for="comando-tipo-select">Qué hace</label>
-                <select name="tipo" id="comando-tipo-select">
+                <select autocomplete="off" name="tipo" id="comando-tipo-select">
                     <option value="chat">Solo responde en el chat</option>
                     <option value="pantalla">Solo muestra un banner en tu overlay</option>
                     <option value="ambos">Responde en el chat y muestra un banner</option>
@@ -549,34 +549,34 @@
             </div>
             <div class="field">
                 <label>Cooldown (segundos)</label>
-                <input name="cooldownSegundos" type="number" step="1" min="0" value="30">
+                <input autocomplete="off" name="cooldownSegundos" type="number" step="1" min="0" value="30">
                 <span class="help">Mientras no pase este tiempo desde el último uso, se ignora en silencio.</span>
             </div>
             <div class="field">
                 <label>Activo</label>
-                <select name="activo"><option value="true">Sí</option><option value="false">No</option></select>
+                <select autocomplete="off" name="activo"><option value="true">Sí</option><option value="false">No</option></select>
             </div>
 
             <div class="field full" data-tipo-config="chat ambos">
                 <label>Respuesta en el chat</label>
-                <textarea name="respuestaChat" placeholder="Texto que contesta el bot"></textarea>
+                <textarea autocomplete="off" name="respuestaChat" placeholder="Texto que contesta el bot"></textarea>
             </div>
 
             <div class="field full" data-tipo-config="pantalla ambos">
                 <label>Titular en pantalla</label>
-                <input name="tituloPantalla" type="text" placeholder="Ej: ¡Gracias por el sub!">
+                <input autocomplete="off" name="tituloPantalla" type="text" placeholder="Ej: ¡Gracias por el sub!">
             </div>
             <div class="field full" data-tipo-config="pantalla ambos">
                 <label>Detalle / comentario (opcional)</label>
-                <textarea name="detallePantalla" placeholder="Texto más chico debajo del titular"></textarea>
+                <textarea autocomplete="off" name="detallePantalla" placeholder="Texto más chico debajo del titular"></textarea>
             </div>
             <div class="field full" data-tipo-config="pantalla ambos">
                 <label>Imagen (opcional, URL)</label>
-                <input name="imagen" type="text" placeholder="URL de una imagen">
+                <input autocomplete="off" name="imagen" type="text" placeholder="URL de una imagen">
             </div>
             <div class="field" data-tipo-config="pantalla ambos">
                 <label>Color de la etiqueta</label>
-                <input name="color" type="color" value="#7b2cff">
+                <input autocomplete="off" name="color" type="color" value="#7b2cff">
             </div>
         </div>
         <div id="comando-error" class="error"></div>
@@ -1269,14 +1269,14 @@ ${guildId ? `
             block.innerHTML = `
 <div class="field">
     <label>Servidor</label>
-    <select id="discord-select-guild">
+    <select autocomplete="off" id="discord-select-guild">
         <option value="">Elegí un servidor...</option>
         ${guilds.map(g => `<option value="${escapeHtml(g.id)}"${g.id === tarjetaData?.discordGuildId ? " selected" : ""}>${escapeHtml(g.nombre)}</option>`).join("")}
     </select>
 </div>
 <div class="field">
     <label>Rol al ingresar <span style="text-transform:none;">(opcional)</span></label>
-    <select id="discord-select-role"><option value="">Sin rol</option></select>
+    <select autocomplete="off" id="discord-select-role"><option value="">Sin rol</option></select>
 </div>
 <button class="btn" type="button" id="discord-guardar-config">Guardar</button>
 <span id="discord-config-msg" class="muted" style="font-size:12px;margin-left:8px;"></span>
@@ -1420,25 +1420,25 @@ ${guildId ? `
 <form id="moderacion-form">
     <div class="form-grid">
         <div class="field full" style="flex-direction:row;align-items:center;gap:10px;">
-            <input type="checkbox" id="mod-mayusculas-activo" name="mayusculasActivo" ${config.mayusculasActivo ? "checked" : ""} style="width:auto;">
+            <input autocomplete="off" type="checkbox" id="mod-mayusculas-activo" name="mayusculasActivo" ${config.mayusculasActivo ? "checked" : ""} style="width:auto;">
             <label for="mod-mayusculas-activo" style="margin:0;">Borrar mensajes en MAYÚSCULAS</label>
         </div>
         <div class="field">
             <label>Umbral (% del mensaje en mayúscula)</label>
-            <input type="number" name="mayusculasUmbralPct" min="1" max="100" value="${config.mayusculasUmbralPct ?? 70}">
+            <input autocomplete="off" type="number" name="mayusculasUmbralPct" min="1" max="100" value="${config.mayusculasUmbralPct ?? 70}">
         </div>
         <div class="field">
             <label>Largo mínimo (caracteres)</label>
-            <input type="number" name="mayusculasLargoMinimo" min="1" value="${config.mayusculasLargoMinimo ?? 10}">
+            <input autocomplete="off" type="number" name="mayusculasLargoMinimo" min="1" value="${config.mayusculasLargoMinimo ?? 10}">
             <span class="help">Para no borrar mensajes cortos tipo "GG" o "NO".</span>
         </div>
         <div class="field full" style="flex-direction:row;align-items:center;gap:10px;">
-            <input type="checkbox" id="mod-palabras-activo" name="palabrasActivo" ${config.palabrasActivo ? "checked" : ""} style="width:auto;">
+            <input autocomplete="off" type="checkbox" id="mod-palabras-activo" name="palabrasActivo" ${config.palabrasActivo ? "checked" : ""} style="width:auto;">
             <label for="mod-palabras-activo" style="margin:0;">Borrar mensajes con palabras prohibidas</label>
         </div>
         <div class="field full">
             <label>Palabras prohibidas</label>
-            <textarea name="palabras" placeholder="Una por línea o separadas por coma">${escapeHtml((config.palabras || []).join("\n"))}</textarea>
+            <textarea autocomplete="off" name="palabras" placeholder="Una por línea o separadas por coma">${escapeHtml((config.palabras || []).join("\n"))}</textarea>
             <span class="help">No hace falta cargar variantes en mayúscula — se compara sin importar cómo esté escrito el mensaje.</span>
         </div>
     </div>
@@ -2100,11 +2100,11 @@ ${guildId ? `
     <form id="notif-prefs-form">
         <div class="form-grid">
             <label class="checkbox-row">
-                <input type="checkbox" name="avisos" ${prefs.avisos !== false ? "checked" : ""}>
+                <input autocomplete="off" type="checkbox" name="avisos" ${prefs.avisos !== false ? "checked" : ""}>
                 <div><div class="checkbox-row-title">Avisos importantes</div><div class="checkbox-row-sub">Mensajes recibidos, seguridad y cambios de tu cuenta.</div></div>
             </label>
             <label class="checkbox-row">
-                <input type="checkbox" name="novedades" ${prefs.novedades ? "checked" : ""}>
+                <input autocomplete="off" type="checkbox" name="novedades" ${prefs.novedades ? "checked" : ""}>
                 <div><div class="checkbox-row-title">Novedades de VORANIX</div><div class="checkbox-row-sub">Funciones nuevas y cambios importantes del portal.</div></div>
             </label>
         </div>
@@ -2316,11 +2316,11 @@ ${guildId ? `
     <form id="identidad-form">
         <div class="field">
             <label>Frase corta <span style="text-transform:none;">(máx. 80)</span></label>
-            <input name="fraseCorta" type="text" maxlength="80" value="${escapeHtml(d.fraseCorta || "")}" placeholder="Ej: Todos los días con la comunidad">
+            <input autocomplete="off" name="fraseCorta" type="text" maxlength="80" value="${escapeHtml(d.fraseCorta || "")}" placeholder="Ej: Todos los días con la comunidad">
         </div>
         <div class="field">
             <label>Bio <span style="text-transform:none;">(máx. 600)</span></label>
-            <textarea name="descripcion" maxlength="600" placeholder="Contale a la gente de qué va tu canal...">${escapeHtml(d.descripcion || "")}</textarea>
+            <textarea autocomplete="off" name="descripcion" maxlength="600" placeholder="Contale a la gente de qué va tu canal...">${escapeHtml(d.descripcion || "")}</textarea>
         </div>
         <div class="field">
             <label>Paleta de colores <span style="text-transform:none;">— se ve en tu perfil público (hero, avatar, íconos)</span></label>
@@ -2336,9 +2336,9 @@ ${guildId ? `
 </button>`).join("")}
             </div>
             <div id="paleta-custom-row" class="paleta-custom-row${modoPersonalizado ? "" : " hidden"}">
-                <label>Primario <input type="color" id="paleta-custom-1" value="${colorActual[0]}"></label>
-                <label>Secundario <input type="color" id="paleta-custom-2" value="${colorActual[1]}"></label>
-                <label>Terciario <input type="color" id="paleta-custom-3" value="${colorActual[2]}"></label>
+                <label>Primario <input autocomplete="off" type="color" id="paleta-custom-1" value="${colorActual[0]}"></label>
+                <label>Secundario <input autocomplete="off" type="color" id="paleta-custom-2" value="${colorActual[1]}"></label>
+                <label>Terciario <input autocomplete="off" type="color" id="paleta-custom-3" value="${colorActual[2]}"></label>
             </div>
             <input type="hidden" name="paletaColor1" id="paleta-hidden-1" value="${colorActual[0]}">
             <input type="hidden" name="paletaColor2" id="paleta-hidden-2" value="${colorActual[1]}">
@@ -2365,7 +2365,7 @@ ${guildId ? `
     <label><i class="${c.icon}" style="margin-right:6px;"></i>${escapeHtml(c.label)}</label>
     <div class="canal-input-prefix">
         <span>${escapeHtml(c.prefijo)}</span>
-        <input name="${key}" type="text" value="${escapeHtml(ultimoSegmento(d[key]))}" placeholder="tu_usuario">
+        <input autocomplete="off" name="${key}" type="text" value="${escapeHtml(ultimoSegmento(d[key]))}" placeholder="tu_usuario">
     </div>
 </div>`).join("")}
         </div>
@@ -2409,7 +2409,7 @@ ${guildId ? `
     <form id="canal-secundario-form" class="form-grid" style="align-items:end;">
         <div class="field">
             <label>Plataforma</label>
-            <select name="plataforma">
+            <select autocomplete="off" name="plataforma">
                 <option value="twitch">Twitch</option>
                 <option value="kick">Kick</option>
                 <option value="youtube">YouTube</option>
@@ -2417,7 +2417,7 @@ ${guildId ? `
         </div>
         <div class="field">
             <label>Usuario o URL del canal</label>
-            <input name="valor" type="text" placeholder="usuario">
+            <input autocomplete="off" name="valor" type="text" placeholder="usuario">
         </div>
         <div class="field">
             <button class="btn" type="submit"${secundarios.length >= 5 ? " disabled" : ""}><i class="fas fa-plus"></i> Vincular</button>
@@ -2447,7 +2447,7 @@ ${guildId ? `
             <div style="flex:1;">
                 <div class="upload-box-title">Avatar</div>
                 <div class="upload-box-sub">Cuadrada queda mejor. Se ve en tu perfil.</div>
-                <input type="file" accept="image/png,image/jpeg,image/webp" id="upload-avatar-input">
+                <input autocomplete="off" type="file" accept="image/png,image/jpeg,image/webp" id="upload-avatar-input">
                 <div class="modal-actions" style="justify-content:flex-start;margin-top:8px;">
                     <button class="btn secondary small" type="button" id="upload-avatar-btn"><i class="fas fa-check"></i> Subir</button>
                     <span id="upload-avatar-msg" class="muted" style="font-size:11px;align-self:center;"></span>
@@ -2459,7 +2459,7 @@ ${guildId ? `
             <div style="flex:1;">
                 <div class="upload-box-title">Banner</div>
                 <div class="upload-box-sub">Horizontal (ej. 1500x500). Portada de tu perfil público.</div>
-                <input type="file" accept="image/png,image/jpeg,image/webp" id="upload-banner-input">
+                <input autocomplete="off" type="file" accept="image/png,image/jpeg,image/webp" id="upload-banner-input">
                 <div class="modal-actions" style="justify-content:flex-start;margin-top:8px;">
                     <button class="btn secondary small" type="button" id="upload-banner-btn"><i class="fas fa-check"></i> Subir</button>
                     <span id="upload-banner-msg" class="muted" style="font-size:11px;align-self:center;"></span>

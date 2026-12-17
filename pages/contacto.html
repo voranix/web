@@ -79,16 +79,16 @@
 
                 <!-- BASICOS -->
                 <div class="input-group">
-                    <input type="text" name="nombre" placeholder="Nombre completo" required>
+                    <input autocomplete="name" type="text" name="nombre" placeholder="Nombre completo" required>
                 </div>
 
                 <div class="input-group">
-                    <input type="email" name="email" placeholder="Correo electrónico" required>
+                    <input autocomplete="email" type="email" name="email" placeholder="Correo electrónico" required>
                 </div>
 
                 <!-- ASUNTO -->
                 <div class="input-group">
-                    <select name="asunto" id="asunto" required>
+                    <select autocomplete="off" name="asunto" id="asunto" required>
                         <option value="">Selecciona un motivo</option>
                         <option value="roster">Postulación a roster</option>
                         <option value="streamer">Afiliación de streamer</option>
@@ -100,26 +100,26 @@
 
                 <!-- ROSTER -->
                 <div id="rosterFields" class="dynamic">
-                    <input type="text" name="juego" placeholder="Juego (Valorant, FIFA...)">
-                    <input type="text" name="nivel" placeholder="Rango / Nivel">
-                    <input type="text" name="id_juego" placeholder="ID del juego">
+                    <input autocomplete="off" type="text" name="juego" placeholder="Juego (Valorant, FIFA...)">
+                    <input autocomplete="off" type="text" name="nivel" placeholder="Rango / Nivel">
+                    <input autocomplete="off" type="text" name="id_juego" placeholder="ID del juego">
                 </div>
 
                 <!-- STREAMER -->
                 <div id="streamerFields" class="dynamic">
-                    <input type="text" name="redes" placeholder="Link Twitch / TikTok / Kick">
-                    <textarea name="descripcion" placeholder="Descríbete y por qué quieres unirte"></textarea>
+                    <input autocomplete="off" type="text" name="redes" placeholder="Link Twitch / TikTok / Kick">
+                    <textarea autocomplete="off" name="descripcion" placeholder="Descríbete y por qué quieres unirte"></textarea>
                 </div>
 
                 <!-- TORNEO -->
                 <div id="torneoFields" class="dynamic">
-                    <input type="text" name="equipo" placeholder="Equipo o jugador">
-                    <input type="text" name="juego_torneo" placeholder="Juego">
+                    <input autocomplete="off" type="text" name="equipo" placeholder="Equipo o jugador">
+                    <input autocomplete="off" type="text" name="juego_torneo" placeholder="Juego">
                 </div>
 
                 <!-- MENSAJE -->
                 <div class="input-group">
-                    <textarea name="mensaje" placeholder="Mensaje adicional..." required></textarea>
+                    <textarea autocomplete="off" name="mensaje" placeholder="Mensaje adicional..." required></textarea>
                 </div>
 
                 <button type="submit" id="submitBtn" class="btn">Enviar</button>

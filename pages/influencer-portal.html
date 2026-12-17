@@ -277,14 +277,14 @@
                                 <label><i class="fab fa-instagram" style="margin-right:6px;"></i>Instagram</label>
                                 <div class="canal-input-prefix">
                                     <span>instagram.com/</span>
-                                    <input name="instagram" type="text" placeholder="tu_usuario">
+                                    <input autocomplete="off" name="instagram" type="text" placeholder="tu_usuario">
                                 </div>
                             </div>
                             <div class="field">
                                 <label><i class="fab fa-tiktok" style="margin-right:6px;"></i>TikTok</label>
                                 <div class="canal-input-prefix">
                                     <span>tiktok.com/@</span>
-                                    <input name="tiktok" type="text" placeholder="tu_usuario">
+                                    <input autocomplete="off" name="tiktok" type="text" placeholder="tu_usuario">
                                 </div>
                             </div>
                         </div>
@@ -320,11 +320,11 @@
                     <form id="identidad-form">
                         <div class="field">
                             <label>Frase corta <span style="text-transform:none;">(máx. 80)</span></label>
-                            <input name="fraseCorta" type="text" maxlength="80" placeholder="Ej: Contenido todos los días">
+                            <input autocomplete="off" name="fraseCorta" type="text" maxlength="80" placeholder="Ej: Contenido todos los días">
                         </div>
                         <div class="field">
                             <label>Descripción <span style="text-transform:none;">(máx. 280)</span></label>
-                            <textarea name="descripcion" maxlength="280" placeholder="Contanos de qué hacés contenido..."></textarea>
+                            <textarea autocomplete="off" name="descripcion" maxlength="280" placeholder="Contanos de qué hacés contenido..."></textarea>
                         </div>
                         <div class="field">
                             <label>Paleta de colores <span style="text-transform:none;">— se ve en tu perfil público (hero, avatar, íconos)</span></label>
@@ -334,9 +334,9 @@
                             </div>
                             <div id="paleta-preset-grid" class="paleta-preset-grid"></div>
                             <div id="paleta-custom-row" class="paleta-custom-row hidden">
-                                <label>Primario <input type="color" id="paleta-custom-1"></label>
-                                <label>Secundario <input type="color" id="paleta-custom-2"></label>
-                                <label>Terciario <input type="color" id="paleta-custom-3"></label>
+                                <label>Primario <input autocomplete="off" type="color" id="paleta-custom-1"></label>
+                                <label>Secundario <input autocomplete="off" type="color" id="paleta-custom-2"></label>
+                                <label>Terciario <input autocomplete="off" type="color" id="paleta-custom-3"></label>
                             </div>
                             <input type="hidden" name="paletaColor1" id="paleta-hidden-1">
                             <input type="hidden" name="paletaColor2" id="paleta-hidden-2">
@@ -361,7 +361,7 @@
                             <div style="flex:1;">
                                 <div class="upload-box-title">Avatar</div>
                                 <div class="upload-box-sub">Cuadrada queda mejor. Se ve en tu perfil.</div>
-                                <input type="file" accept="image/png,image/jpeg,image/webp" id="upload-avatar-input">
+                                <input autocomplete="off" type="file" accept="image/png,image/jpeg,image/webp" id="upload-avatar-input">
                                 <div class="modal-actions" style="justify-content:flex-start;margin-top:8px;">
                                     <button class="btn secondary small" type="button" id="upload-avatar-btn"><i class="fas fa-check"></i> Subir</button>
                                     <span id="upload-avatar-msg" class="muted" style="font-size:11px;align-self:center;"></span>
@@ -373,7 +373,7 @@
                             <div style="flex:1;">
                                 <div class="upload-box-title">Banner</div>
                                 <div class="upload-box-sub">Horizontal (ej. 1500x500). Portada de tu perfil público.</div>
-                                <input type="file" accept="image/png,image/jpeg,image/webp" id="upload-banner-input">
+                                <input autocomplete="off" type="file" accept="image/png,image/jpeg,image/webp" id="upload-banner-input">
                                 <div class="modal-actions" style="justify-content:flex-start;margin-top:8px;">
                                     <button class="btn secondary small" type="button" id="upload-banner-btn"><i class="fas fa-check"></i> Subir</button>
                                     <span id="upload-banner-msg" class="muted" style="font-size:11px;align-self:center;"></span>

@@ -495,8 +495,8 @@ function renderContactoCard(item) {
         <h2><i class="fas fa-paper-plane"></i>Escribile a ${escapeHtml(item.nombre) || "este streamer"}</h2>
         <p class="muted" style="font-size:12.5px;margin-bottom:14px;">Tu mensaje llega a su bandeja del Portal Creadores. No pedimos ni mostramos su correo acá.</p>
         <form id="perfil-contacto-form">
-            <div class="field"><label>Tu nombre</label><input name="nombre" type="text" maxlength="100" required></div>
-            <div class="field"><label>Mensaje</label><textarea name="mensaje" maxlength="3000" required></textarea></div>
+            <div class="field"><label>Tu nombre</label><input autocomplete="name" name="nombre" type="text" maxlength="100" required></div>
+            <div class="field"><label>Mensaje</label><textarea autocomplete="off" name="mensaje" maxlength="3000" required></textarea></div>
             <div id="perfil-contacto-error" class="error"></div>
             <div class="modal-actions" style="justify-content:flex-start;">
                 <button class="btn" type="submit"><i class="fas fa-paper-plane"></i> Enviar</button>

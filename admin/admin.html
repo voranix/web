@@ -585,11 +585,11 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
         <div class="form-grid">
             <div class="field full">
                 <label>Asunto</label>
-                <input name="asunto" type="text" required placeholder="Ej: Aviso importante para el equipo">
+                <input autocomplete="off" name="asunto" type="text" required placeholder="Ej: Aviso importante para el equipo">
             </div>
             <div class="field full">
                 <label>Mensaje</label>
-                <textarea name="mensaje" required placeholder="Escribe el mensaje. Cada línea en blanco separa un párrafo." style="min-height:180px;"></textarea>
+                <textarea autocomplete="off" name="mensaje" required placeholder="Escribe el mensaje. Cada línea en blanco separa un párrafo." style="min-height:180px;"></textarea>
                 <span class="help">Se manda por correo a cada cuenta seleccionada, con el mismo diseño que los avisos de acceso.</span>
             </div>
         </div>
@@ -610,11 +610,11 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
         <div class="form-grid">
             <div class="field full">
                 <label>Título</label>
-                <input name="titulo" type="text" required placeholder="Ej: Preparar overlay para el torneo">
+                <input autocomplete="off" name="titulo" type="text" required placeholder="Ej: Preparar overlay para el torneo">
             </div>
             <div class="field full">
                 <label>Descripción</label>
-                <textarea name="descripcion" placeholder="Detalles opcionales..."></textarea>
+                <textarea autocomplete="off" name="descripcion" placeholder="Detalles opcionales..."></textarea>
             </div>
             <div class="field full">
                 <label>Responsables</label>
@@ -622,11 +622,11 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
             </div>
             <div class="field">
                 <label for="tarea-estado-select">Estado</label>
-                <select name="estado" id="tarea-estado-select" aria-label="Estado"></select>
+                <select autocomplete="off" name="estado" id="tarea-estado-select" aria-label="Estado"></select>
             </div>
             <div class="field">
                 <label for="tarea-fecha-input">Fecha límite</label>
-                <input type="date" name="fechaLimite" id="tarea-fecha-input">
+                <input autocomplete="off" type="date" name="fechaLimite" id="tarea-fecha-input">
             </div>
         </div>
         <div id="tarea-error" class="error"></div>
@@ -647,28 +647,28 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
         <div class="form-grid">
             <div class="field">
                 <label>Identificador (id interno, no se puede cambiar después)</label>
-                <input name="id" type="text" required pattern="[a-z0-9]+" placeholder="Ej: leagueoflegends" title="Solo minúsculas y números, sin espacios ni símbolos">
+                <input autocomplete="off" name="id" type="text" required pattern="[a-z0-9]+" placeholder="Ej: leagueoflegends" title="Solo minúsculas y números, sin espacios ni símbolos">
                 <span class="help">Es el valor que va a quedar guardado en usuarios y rosters de este juego. Una vez creado no se puede editar.</span>
             </div>
             <div class="field">
                 <label>Nombre</label>
-                <input name="label" type="text" required placeholder="Ej: League of Legends">
+                <input autocomplete="off" name="label" type="text" required placeholder="Ej: League of Legends">
             </div>
             <div class="field">
                 <label>Nombre corto</label>
-                <input name="labelCorto" type="text" required placeholder="Ej: LoL">
+                <input autocomplete="off" name="labelCorto" type="text" required placeholder="Ej: LoL">
             </div>
             <div class="field">
                 <label>Ícono</label>
-                <input name="icono" type="text" placeholder="Emoji, ej: 🔫" maxlength="4">
+                <input autocomplete="off" name="icono" type="text" placeholder="Emoji, ej: 🔫" maxlength="4">
             </div>
             <div class="field">
                 <label>Orden</label>
-                <input name="orden" type="number" step="1" value="1">
+                <input autocomplete="off" name="orden" type="number" step="1" value="1">
             </div>
             <div class="field">
                 <label>Activo</label>
-                <select name="activo"><option value="true">Sí</option><option value="false">No</option></select>
+                <select autocomplete="off" name="activo"><option value="true">Sí</option><option value="false">No</option></select>
             </div>
             <div class="field full">
                 <label>Roles del roster</label>
@@ -678,20 +678,20 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
             </div>
             <div class="field">
                 <label>Campo de alineación (etiqueta)</label>
-                <input name="lineupLabel" type="text" placeholder="Ej: Selecciona agente">
+                <input autocomplete="off" name="lineupLabel" type="text" placeholder="Ej: Selecciona agente">
             </div>
             <div class="field">
                 <label style="display:flex; align-items:center; gap:8px;">
-                    <input name="lineupTextoLibre" type="checkbox" style="width:auto;"> Permitir texto libre (sin lista de opciones)
+                    <input autocomplete="off" name="lineupTextoLibre" type="checkbox" style="width:auto;"> Permitir texto libre (sin lista de opciones)
                 </label>
             </div>
             <div class="field full" id="juego-lineup-opciones-field">
                 <label>Opciones del campo de alineación (una por línea)</label>
-                <textarea name="lineupOpciones" rows="4" placeholder="Ej: Jett&#10;Raze&#10;Omen"></textarea>
+                <textarea autocomplete="off" name="lineupOpciones" rows="4" placeholder="Ej: Jett&#10;Raze&#10;Omen"></textarea>
             </div>
             <div class="field">
                 <label style="display:flex; align-items:center; gap:8px;">
-                    <input name="lineupTopFragger" type="checkbox" style="width:auto;"> Mostrar el toggle 🎯 Top Fragger al armar la alineación
+                    <input autocomplete="off" name="lineupTopFragger" type="checkbox" style="width:auto;"> Mostrar el toggle 🎯 Top Fragger al armar la alineación
                 </label>
             </div>
         </div>
@@ -700,7 +700,7 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
             <div class="form-grid">
                 <div class="field">
                     <label>Rango</label>
-                    <select name="rangoTipo" id="juego-rango-tipo-select">
+                    <select autocomplete="off" name="rangoTipo" id="juego-rango-tipo-select">
                         <option value="ninguno">No tiene rango</option>
                         <option value="texto">Texto libre</option>
                         <option value="escalera">Escalera de rangos (lista fija, ordenada)</option>
@@ -714,7 +714,7 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
                 </div>
                 <div class="field full">
                     <label style="display:flex; align-items:center; gap:8px;">
-                        <input name="tiposJugadorPropiosActivo" type="checkbox" id="juego-tiposjugador-activo" style="width:auto;"> Usar una lista de tipos de jugador propia (si no, usa la lista general: Titular/Suplente/etc.)
+                        <input autocomplete="off" name="tiposJugadorPropiosActivo" type="checkbox" id="juego-tiposjugador-activo" style="width:auto;"> Usar una lista de tipos de jugador propia (si no, usa la lista general: Titular/Suplente/etc.)
                     </label>
                 </div>
                 <div class="field full hidden" id="juego-tiposjugador-field">
@@ -729,16 +729,16 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
                 </div>
                 <div class="field full">
                     <label style="display:flex; align-items:center; gap:8px;">
-                        <input name="campoExtraActivo" type="checkbox" id="juego-campoextra-activo" style="width:auto;"> Agregar un campo extra en el roster (ej: "Personaje principal")
+                        <input autocomplete="off" name="campoExtraActivo" type="checkbox" id="juego-campoextra-activo" style="width:auto;"> Agregar un campo extra en el roster (ej: "Personaje principal")
                     </label>
                 </div>
                 <div class="field hidden" id="juego-campoextra-nombre-field">
                     <label>Nombre interno del campo</label>
-                    <input name="campoExtraNombre" type="text" placeholder="Ej: personaje">
+                    <input autocomplete="off" name="campoExtraNombre" type="text" placeholder="Ej: personaje">
                 </div>
                 <div class="field hidden" id="juego-campoextra-label-field">
                     <label>Etiqueta visible del campo</label>
-                    <input name="campoExtraLabel" type="text" placeholder="Ej: Personaje principal">
+                    <input autocomplete="off" name="campoExtraLabel" type="text" placeholder="Ej: Personaje principal">
                 </div>
             </div>
         </details>
@@ -760,27 +760,27 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
         <div class="form-grid">
             <div class="field">
                 <label>Nombre</label>
-                <input name="nombre" type="text" required placeholder="Ej: Alianza Roja">
+                <input autocomplete="name" name="nombre" type="text" required placeholder="Ej: Alianza Roja">
             </div>
             <div class="field">
                 <label>Color</label>
-                <input name="colorHex" type="color" value="#7b2cff">
+                <input autocomplete="off" name="colorHex" type="color" value="#7b2cff">
             </div>
             <div class="field">
                 <label>Logo (URL)</label>
-                <input name="logo" type="text" placeholder="Ruta o URL de imagen">
+                <input autocomplete="off" name="logo" type="text" placeholder="Ruta o URL de imagen">
             </div>
             <div class="field">
                 <label>Logo (o subir archivo)</label>
-                <input name="logoFile" type="file" accept="image/*">
+                <input autocomplete="off" name="logoFile" type="file" accept="image/*">
             </div>
             <div class="field">
                 <label>Lema (opcional)</label>
-                <input name="lema" type="text" placeholder="Ej: Unidos ganamos">
+                <input autocomplete="off" name="lema" type="text" placeholder="Ej: Unidos ganamos">
             </div>
             <div class="field">
                 <label>Activa</label>
-                <select name="activo"><option value="true">Sí</option><option value="false">No</option></select>
+                <select autocomplete="off" name="activo"><option value="true">Sí</option><option value="false">No</option></select>
             </div>
             <div class="field full">
                 <label>Miembros</label>
@@ -807,11 +807,11 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
         <div class="form-grid">
             <div class="field">
                 <label for="rivals-punto-alianza-select">Alianza</label>
-                <select name="alianzaId" id="rivals-punto-alianza-select" required></select>
+                <select autocomplete="off" name="alianzaId" id="rivals-punto-alianza-select" required></select>
             </div>
             <div class="field">
                 <label>Categoría</label>
-                <select name="categoria">
+                <select autocomplete="off" name="categoria">
                     <option value="contenido">Contenido en redes</option>
                     <option value="videojuegos">Videojuegos</option>
                     <option value="presencial">Presencial / en vivo</option>
@@ -819,27 +819,27 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
             </div>
             <div class="field">
                 <label>Puntos</label>
-                <input name="puntos" type="number" step="1" required placeholder="Ej: 10">
+                <input autocomplete="off" name="puntos" type="number" step="1" required placeholder="Ej: 10">
             </div>
             <div class="field">
                 <label>Fecha</label>
-                <input name="fecha" type="date">
+                <input autocomplete="off" name="fecha" type="date">
             </div>
             <div class="field full">
                 <label>Título</label>
-                <input name="titulo" type="text" required placeholder="Ej: Reto TikTok semana 3">
+                <input autocomplete="off" name="titulo" type="text" required placeholder="Ej: Reto TikTok semana 3">
             </div>
             <div class="field full">
                 <label>Descripción (opcional)</label>
-                <textarea name="descripcion" placeholder="Detalles..."></textarea>
+                <textarea autocomplete="off" name="descripcion" placeholder="Detalles..."></textarea>
             </div>
             <div class="field">
                 <label>¿Momento destacado?</label>
-                <select name="destacado"><option value="false">No</option><option value="true">Sí</option></select>
+                <select autocomplete="off" name="destacado"><option value="false">No</option><option value="true">Sí</option></select>
             </div>
             <div class="field">
                 <label>Link / imagen del momento (opcional)</label>
-                <input name="mediaUrl" type="text" placeholder="URL de clip, video o imagen">
+                <input autocomplete="off" name="mediaUrl" type="text" placeholder="URL de clip, video o imagen">
             </div>
         </div>
         <div id="rivals-punto-error" class="error"></div>
@@ -860,24 +860,24 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
         <div class="form-grid">
             <div class="field full">
                 <label>Título</label>
-                <input name="titulo" type="text" required placeholder="Ej: Trivia Flash">
+                <input autocomplete="off" name="titulo" type="text" required placeholder="Ej: Trivia Flash">
             </div>
             <div class="field full">
                 <label>Descripción</label>
-                <textarea name="descripcion" placeholder="Qué tienen que hacer..."></textarea>
+                <textarea autocomplete="off" name="descripcion" placeholder="Qué tienen que hacer..."></textarea>
             </div>
             <div class="field full">
                 <label>Cómo se gana (opcional)</label>
-                <textarea name="comoGana" placeholder="Ej: Ganás la serie (2 mapas de 3)."></textarea>
+                <textarea autocomplete="off" name="comoGana" placeholder="Ej: Ganás la serie (2 mapas de 3)."></textarea>
             </div>
             <div class="field full">
                 <label>Cómo se pierde (opcional)</label>
-                <textarea name="comoPierde" placeholder="Ej: Perdés la serie, o no te presentás a la hora acordada."></textarea>
+                <textarea autocomplete="off" name="comoPierde" placeholder="Ej: Perdés la serie, o no te presentás a la hora acordada."></textarea>
                 <span class="help">Texto libre, se muestra tal cual en la página pública (no se interpreta).</span>
             </div>
             <div class="field">
                 <label>Categoría</label>
-                <select name="categoria">
+                <select autocomplete="off" name="categoria">
                     <option value="contenido">Contenido en redes</option>
                     <option value="videojuegos">Videojuegos</option>
                     <option value="presencial">Presencial / en vivo</option>
@@ -885,7 +885,7 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
             </div>
             <div class="field">
                 <label for="actividad-frecuencia-select">Frecuencia</label>
-                <select name="frecuencia" id="actividad-frecuencia-select">
+                <select autocomplete="off" name="frecuencia" id="actividad-frecuencia-select">
                     <option value="diaria">Diaria</option>
                     <option value="semanal">Semanal</option>
                     <option value="mensual">Mensual</option>
@@ -894,22 +894,22 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
             </div>
             <div class="field">
                 <label for="actividad-fecha-inicio-input">Fecha y hora de inicio</label>
-                <input type="datetime-local" name="fechaInicio" id="actividad-fecha-inicio-input" required>
+                <input autocomplete="off" type="datetime-local" name="fechaInicio" id="actividad-fecha-inicio-input" required>
                 <span class="help">Si no ponés hora, queda 00:00.</span>
             </div>
             <div class="field">
                 <label for="actividad-fecha-fin-input">Fecha y hora de término (opcional)</label>
-                <input type="datetime-local" name="fechaFin" id="actividad-fecha-fin-input">
+                <input autocomplete="off" type="datetime-local" name="fechaFin" id="actividad-fecha-fin-input">
                 <span class="help">Si la dejás vacía, se usa el fin del día de inicio.</span>
             </div>
             <div class="field">
                 <label for="actividad-fecha-publicacion-input">Fecha de publicación</label>
-                <input type="date" name="fechaPublicacion" id="actividad-fecha-publicacion-input">
+                <input autocomplete="off" type="date" name="fechaPublicacion" id="actividad-fecha-publicacion-input">
                 <span class="help">Se sugiere sola según la frecuencia, pero la podés cambiar.</span>
             </div>
             <div class="field full">
                 <label for="actividad-modo-select">Modo de puntaje</label>
-                <select name="modoPuntaje" id="actividad-modo-select">
+                <select autocomplete="off" name="modoPuntaje" id="actividad-modo-select">
                     <option value="publicaciones">Por publicación (+ bonos)</option>
                     <option value="enfrentamiento">Enfrentamiento (ganador/perdedor/MVP)</option>
                     <option value="carrera">Carrera / podio</option>
@@ -921,7 +921,7 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
 
             <div class="field full" data-modo-config="publicaciones">
                 <label>Puntos por publicación</label>
-                <input name="puntosPorPublicacion" type="number" step="1" placeholder="Ej: 1">
+                <input autocomplete="off" name="puntosPorPublicacion" type="number" step="1" placeholder="Ej: 1">
                 <label style="margin-top:14px;">Bonos (opcional)</label>
                 <div id="actividad-bonos-rows"></div>
                 <button type="button" class="btn secondary small" id="actividad-bono-add">+ Agregar bono</button>
@@ -929,15 +929,15 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
 
             <div class="field" data-modo-config="enfrentamiento">
                 <label>Puntos ganador</label>
-                <input name="puntosGanador" type="number" step="1" placeholder="Ej: 15">
+                <input autocomplete="off" name="puntosGanador" type="number" step="1" placeholder="Ej: 15">
             </div>
             <div class="field" data-modo-config="enfrentamiento">
                 <label>Puntos perdedor</label>
-                <input name="puntosPerdedor" type="number" step="1" placeholder="Ej: 5">
+                <input autocomplete="off" name="puntosPerdedor" type="number" step="1" placeholder="Ej: 5">
             </div>
             <div class="field" data-modo-config="enfrentamiento">
                 <label>Puntos MVP (opcional)</label>
-                <input name="puntosMvp" type="number" step="1" placeholder="Ej: 3">
+                <input autocomplete="off" name="puntosMvp" type="number" step="1" placeholder="Ej: 3">
             </div>
 
             <div class="field full" data-modo-config="carrera">
@@ -948,7 +948,7 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
 
             <div class="field" data-modo-config="robo">
                 <label>Puntos a robar</label>
-                <input name="puntosRobados" type="number" step="1" placeholder="Ej: 5">
+                <input autocomplete="off" name="puntosRobados" type="number" step="1" placeholder="Ej: 5">
             </div>
         </div>
         <div id="actividad-error" class="error"></div>
@@ -968,7 +968,7 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
         </div>
         <div class="field full">
             <label for="actividad-resultado-select">Actividad</label>
-            <select id="actividad-resultado-select"></select>
+            <select autocomplete="off" id="actividad-resultado-select"></select>
         </div>
         <div id="actividad-resultado-form-wrap"></div>
     </div>
@@ -982,7 +982,7 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
         </div>
         <div id="actividades-import-step-elegir">
             <p class="help">Subí la planilla (hoja "Actividades") con los resultados ya jugados. Los nombres de Alianza tienen que coincidir con los ya cargados.</p>
-            <input type="file" id="actividades-import-file" accept=".xlsx,.xls">
+            <input autocomplete="off" type="file" id="actividades-import-file" accept=".xlsx,.xls">
         </div>
         <div id="actividades-import-preview" class="hidden">
             <p id="actividades-import-resumen" class="help"></p>
@@ -1010,12 +1010,12 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
         <div class="form-grid">
             <div class="field full">
                 <label>Comando(s)</label>
-                <input name="trigger" type="text" required placeholder="Ej: !vrx, !voranix">
+                <input autocomplete="off" name="trigger" type="text" required placeholder="Ej: !vrx, !voranix">
                 <span class="help">Separá varios con coma o espacio. Se detectan aunque el mensaje siga con más texto después.</span>
             </div>
             <div class="field">
                 <label for="comando-tipo-select">Qué hace</label>
-                <select name="tipo" id="comando-tipo-select">
+                <select autocomplete="off" name="tipo" id="comando-tipo-select">
                     <option value="chat">Solo responde en el chat</option>
                     <option value="pantalla">Solo muestra un banner en pantalla</option>
                     <option value="ambos">Responde en el chat y muestra un banner</option>
@@ -1024,38 +1024,38 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
             </div>
             <div class="field">
                 <label>Cooldown (segundos)</label>
-                <input name="cooldownSegundos" type="number" step="1" min="0" value="30">
+                <input autocomplete="off" name="cooldownSegundos" type="number" step="1" min="0" value="30">
                 <span class="help">Mientras no pase este tiempo desde el último uso, se ignora en silencio — evita spam e interrupciones al stream.</span>
             </div>
             <div class="field">
                 <label>Activo</label>
-                <select name="activo"><option value="true">Sí</option><option value="false">No</option></select>
+                <select autocomplete="off" name="activo"><option value="true">Sí</option><option value="false">No</option></select>
             </div>
 
             <div class="field full" data-tipo-config="chat ambos">
                 <label>Respuesta en el chat</label>
-                <textarea name="respuestaChat" placeholder="Texto que contesta el bot"></textarea>
+                <textarea autocomplete="off" name="respuestaChat" placeholder="Texto que contesta el bot"></textarea>
             </div>
 
             <div class="field full" data-tipo-config="pantalla ambos">
                 <label>Titular en pantalla</label>
-                <input name="tituloPantalla" type="text" placeholder="Ej: ¡Sorteo activo!">
+                <input autocomplete="off" name="tituloPantalla" type="text" placeholder="Ej: ¡Sorteo activo!">
             </div>
             <div class="field full" data-tipo-config="pantalla ambos">
                 <label>Detalle / comentario (opcional)</label>
-                <textarea name="detallePantalla" placeholder="Texto más chico debajo del titular"></textarea>
+                <textarea autocomplete="off" name="detallePantalla" placeholder="Texto más chico debajo del titular"></textarea>
             </div>
             <div class="field" data-tipo-config="pantalla ambos codigo">
                 <label>Imagen (URL, opcional)</label>
-                <input name="imagen" type="text" placeholder="Ruta o URL de imagen">
+                <input autocomplete="off" name="imagen" type="text" placeholder="Ruta o URL de imagen">
             </div>
             <div class="field" data-tipo-config="pantalla ambos codigo">
                 <label>Imagen (o subir archivo)</label>
-                <input name="imagenFile" type="file" accept="image/*">
+                <input autocomplete="off" name="imagenFile" type="file" accept="image/*">
             </div>
             <div class="field" data-tipo-config="pantalla ambos codigo">
                 <label>Color de la etiqueta</label>
-                <input name="color" type="color" value="#7b2cff">
+                <input autocomplete="off" name="color" type="color" value="#7b2cff">
             </div>
             <div class="field full" data-tipo-config="codigo">
                 <span class="help">Este comando contesta y muestra automáticamente el código marcado como "Activo" en la pestaña Códigos de descuento — no hace falta cargarle texto acá.</span>
@@ -1079,27 +1079,27 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
         <div class="form-grid">
             <div class="field">
                 <label>Código</label>
-                <input name="codigo" type="text" required placeholder="Ej: VORANIX10">
+                <input autocomplete="off" name="codigo" type="text" required placeholder="Ej: VORANIX10">
             </div>
             <div class="field">
                 <label>Marca (opcional)</label>
-                <input name="marca" type="text" placeholder="Ej: Kenko Foods">
+                <input autocomplete="off" name="marca" type="text" placeholder="Ej: Kenko Foods">
             </div>
             <div class="field full">
                 <label>Descripción</label>
-                <input name="descripcion" type="text" placeholder="Ej: 10% de descuento en toda la tienda">
+                <input autocomplete="off" name="descripcion" type="text" placeholder="Ej: 10% de descuento en toda la tienda">
             </div>
             <div class="field">
                 <label>Imagen (URL, opcional)</label>
-                <input name="imagen" type="text" placeholder="Ruta o URL de imagen">
+                <input autocomplete="off" name="imagen" type="text" placeholder="Ruta o URL de imagen">
             </div>
             <div class="field">
                 <label>Imagen (o subir archivo)</label>
-                <input name="imagenFile" type="file" accept="image/*">
+                <input autocomplete="off" name="imagenFile" type="file" accept="image/*">
             </div>
             <div class="field">
                 <label>Activo</label>
-                <select name="activo"><option value="true">Sí</option><option value="false">No</option></select>
+                <select autocomplete="off" name="activo"><option value="true">Sí</option><option value="false">No</option></select>
             </div>
         </div>
         <div id="codigo-error" class="error"></div>
@@ -1901,7 +1901,7 @@ function renderCrudSection(section){
     </div>
     <div class="table-wrap">
         <table>
-            <thead><tr><th class="select-col"><input type="checkbox" id="select-all"></th>${section.fields.map(field => `<th>${field[1]}</th>`).join("")}<th>Acciones</th></tr></thead>
+            <thead><tr><th class="select-col"><input autocomplete="off" type="checkbox" id="select-all"></th>${section.fields.map(field => `<th>${field[1]}</th>`).join("")}<th>Acciones</th></tr></thead>
             <tbody id="items-body"><tr><td colspan="${section.fields.length + 2}">Cargando...</td></tr></tbody>
         </table>
     </div>
@@ -2362,11 +2362,11 @@ function comunicadosFormHtml(){
 <form id="comunicados-form">
     <div class="field">
         <label>Asunto</label>
-        <input name="asunto" type="text" required placeholder="Ej: Reunión de equipo esta semana">
+        <input autocomplete="off" name="asunto" type="text" required placeholder="Ej: Reunión de equipo esta semana">
     </div>
     <div class="field">
         <label>Mensaje</label>
-        <textarea name="mensaje" required style="min-height:160px;" placeholder="Escribe el mensaje. Cada línea en blanco separa un párrafo."></textarea>
+        <textarea autocomplete="off" name="mensaje" required style="min-height:160px;" placeholder="Escribe el mensaje. Cada línea en blanco separa un párrafo."></textarea>
     </div>
     <div id="comunicados-selected-info" class="help" style="margin-bottom:14px;">No hay destinatarios seleccionados.</div>
     <div id="comunicados-error" class="error"></div>
@@ -2472,7 +2472,7 @@ function renderComunicadosSection(){
 <div class="panel" style="padding:22px;">
     <div class="comunicados-groups" id="comunicados-groups"></div>
     <div class="field" style="margin-top:18px;">
-        <input type="search" id="comunicados-search" placeholder="Buscar por nombre o email...">
+        <input autocomplete="off" type="search" id="comunicados-search" placeholder="Buscar por nombre o email...">
     </div>
     <div id="comunicados-list" class="comunicados-list"></div>
     <div style="margin-top:18px;">${comunicadosFormHtml()}</div>
@@ -2616,7 +2616,7 @@ async function renderStreamersMetricas(){
     </div>
     <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;">
         Cumplimiento:
-        <select id="metricas-filtro" style="width:auto;">
+        <select autocomplete="off" id="metricas-filtro" style="width:auto;">
             <option value="todos" ${metricasFiltro === "todos" ? "selected" : ""}>Todos</option>
             <option value="cumple" ${metricasFiltro === "cumple" ? "selected" : ""}>Cumpliendo</option>
             <option value="no-cumple" ${metricasFiltro === "no-cumple" ? "selected" : ""}>No cumpliendo</option>
@@ -3354,7 +3354,7 @@ async function renderTareasBoard(container){
     container.innerHTML = `
 <div class="tareas-toolbar">
     <button class="btn small" type="button" id="tarea-add-btn">+ Nueva tarea</button>
-    <label class="tareas-filter"><input type="checkbox" id="tarea-solo-mias"> Mostrar solo mis tareas</label>
+    <label class="tareas-filter"><input autocomplete="off" type="checkbox" id="tarea-solo-mias"> Mostrar solo mis tareas</label>
 </div>
 <div id="tareas-board" class="tareas-board">
     ${TAREA_ESTADOS.map(([value, label]) => `
@@ -3459,7 +3459,7 @@ function openTareaModal(tarea, staffAccounts){
     const selectedUids = new Set(tareaResponsables(tarea || {}).map(r => r.uid));
     const listEl = document.getElementById("tarea-responsables-list");
     listEl.innerHTML = `
-<label class="tarea-todos"><input type="checkbox" id="tarea-responsable-todos"> Todos</label>
+<label class="tarea-todos"><input autocomplete="off" type="checkbox" id="tarea-responsable-todos"> Todos</label>
 ${staffAccounts.map(u => `
 <label><input type="checkbox" data-responsable-uid="${u.uid}" data-responsable-nombre="${escapeHtml(u.displayName || u.email)}" ${selectedUids.has(u.uid) ? "checked" : ""}> ${escapeHtml(u.displayName || u.email)}</label>`).join("")}`;
 
@@ -4376,17 +4376,17 @@ function renderActividadesPanel(container){
     </div>
 </div>
 <div class="rivals-actividades-filtros">
-    <select id="actividad-filtro-estado">
+    <select autocomplete="off" id="actividad-filtro-estado">
         <option value="">Estado: todas</option>
         <option value="activa">Activa</option>
         <option value="proxima">Próxima</option>
         <option value="finalizada">Finalizada</option>
     </select>
-    <select id="actividad-filtro-categoria">
+    <select autocomplete="off" id="actividad-filtro-categoria">
         <option value="">Categoría: todas</option>
         ${RIVALS_CATEGORIAS.map(([value, label]) => `<option value="${value}">${escapeHtml(label)}</option>`).join("")}
     </select>
-    <select id="actividad-filtro-modo">
+    <select autocomplete="off" id="actividad-filtro-modo">
         <option value="">Modo: todos</option>
         ${Object.entries(RIVALS_MODO_LABELS).map(([value, label]) => `<option value="${value}">${escapeHtml(label)}</option>`).join("")}
     </select>
@@ -4691,12 +4691,12 @@ function renderResultadoFormEnfrentamiento(actividad, alianzas, wrap){
 <form id="resultado-inner-form">
     <div class="field">
         <label>Alianza ganadora</label>
-        <select id="resultado-ganadora">${alianzas.map(a => `<option value="${a.id}">${escapeHtml(a.nombre)}</option>`).join("")}</select>
+        <select autocomplete="off" id="resultado-ganadora">${alianzas.map(a => `<option value="${a.id}">${escapeHtml(a.nombre)}</option>`).join("")}</select>
     </div>
     ${actividad.puntosMvp ? `
     <div class="field">
         <label>¿De qué Alianza es el MVP? (opcional)</label>
-        <select id="resultado-mvp"><option value="">Sin MVP</option>${alianzas.map(a => `<option value="${a.id}">${escapeHtml(a.nombre)}</option>`).join("")}</select>
+        <select autocomplete="off" id="resultado-mvp"><option value="">Sin MVP</option>${alianzas.map(a => `<option value="${a.id}">${escapeHtml(a.nombre)}</option>`).join("")}</select>
     </div>` : ""}
     <div class="field full">
         <label>Veredicto / motivo del resultado (opcional)</label>
@@ -4799,11 +4799,11 @@ function renderResultadoFormRobo(actividad, alianzas, wrap){
 <form id="resultado-inner-form">
     <div class="field">
         <label>Alianza que roba</label>
-        <select id="resultado-robadora">${alianzas.map(a => `<option value="${a.id}">${escapeHtml(a.nombre)}</option>`).join("")}</select>
+        <select autocomplete="off" id="resultado-robadora">${alianzas.map(a => `<option value="${a.id}">${escapeHtml(a.nombre)}</option>`).join("")}</select>
     </div>
     <div class="field">
         <label>Alianza víctima</label>
-        <select id="resultado-victima"></select>
+        <select autocomplete="off" id="resultado-victima"></select>
     </div>
     <div class="field full">
         <label>Veredicto / motivo del resultado (opcional)</label>
@@ -5149,23 +5149,23 @@ async function renderOverlayGeneralPanel(container){
         <div class="form-grid">
             <div class="field full">
                 <label>Titular</label>
-                <input name="titulo" type="text" placeholder="Ej: ¡Empieza el torneo!">
+                <input autocomplete="off" name="titulo" type="text" placeholder="Ej: ¡Empieza el torneo!">
             </div>
             <div class="field full">
                 <label>Detalle (opcional)</label>
-                <textarea name="detalle" placeholder="Texto más chico debajo del titular"></textarea>
+                <textarea autocomplete="off" name="detalle" placeholder="Texto más chico debajo del titular"></textarea>
             </div>
             <div class="field">
                 <label>Imagen (URL, opcional)</label>
-                <input name="imagen" type="text" placeholder="Ruta o URL de imagen">
+                <input autocomplete="off" name="imagen" type="text" placeholder="Ruta o URL de imagen">
             </div>
             <div class="field">
                 <label>Imagen (o subir archivo)</label>
-                <input name="imagenFile" type="file" accept="image/*">
+                <input autocomplete="off" name="imagenFile" type="file" accept="image/*">
             </div>
             <div class="field">
                 <label>Color de la etiqueta</label>
-                <input name="color" type="color" value="#7b2cff">
+                <input autocomplete="off" name="color" type="color" value="#7b2cff">
             </div>
         </div>
         <div class="modal-actions">
@@ -5638,7 +5638,7 @@ async function renderUsers(){
 <div class="panel">
     <div class="table-toolbar">
         <input type="search" id="users-search" placeholder="Buscar por nombre o email..." autocomplete="off">
-        <select id="users-filter-role">
+        <select autocomplete="off" id="users-filter-role">
             <option value="">Rol: Todos</option>
             <option value="admin">Rol: admin</option>
             <option value="editor">Rol: Staff</option>
@@ -5648,7 +5648,7 @@ async function renderUsers(){
             <option value="jugador">Rol: jugador</option>
             <option value="viewer">Rol: viewer</option>
         </select>
-        <select id="users-filter-active">
+        <select autocomplete="off" id="users-filter-active">
             <option value="">Activo: Todos</option>
             <option value="true">Activo: Sí</option>
             <option value="false">Activo: No</option>
@@ -5663,7 +5663,7 @@ async function renderUsers(){
     </div>
     <div class="table-wrap">
         <table>
-            <thead><tr><th class="select-col"><input type="checkbox" id="select-all"></th><th>Nombre</th><th>Email</th><th>Rol</th><th>Activo</th><th>Último ingreso</th><th>Acciones</th></tr></thead>
+            <thead><tr><th class="select-col"><input autocomplete="off" type="checkbox" id="select-all"></th><th>Nombre</th><th>Email</th><th>Rol</th><th>Activo</th><th>Último ingreso</th><th>Acciones</th></tr></thead>
             <tbody id="users-body"><tr><td colspan="7">Cargando...</td></tr></tbody>
         </table>
     </div>
@@ -5856,30 +5856,30 @@ function fieldHtml(field, value){
     const full = ["textarea", "json", "image", "lineup", "images"].includes(type) ? " full" : "";
 
     if(type === "textarea"){
-        return `<div class="field${full}"><label>${label}</label><textarea name="${name}">${escapeHtml(safeValue)}</textarea></div>`;
+        return `<div class="field${full}"><label>${label}</label><textarea autocomplete="off" name="${name}">${escapeHtml(safeValue)}</textarea></div>`;
     }
 
     if(type === "json"){
         const jsonValue = Array.isArray(value) ? JSON.stringify(value, null, 2) : "[]";
-        return `<div class="field${full}"><label>${label}</label><textarea name="${name}">${jsonValue}</textarea><span class="help">Formato: [{"titulo":"...","descripcion":"...","codigo":"..."}]</span></div>`;
+        return `<div class="field${full}"><label>${label}</label><textarea autocomplete="off" name="${name}">${jsonValue}</textarea><span class="help">Formato: [{"titulo":"...","descripcion":"...","codigo":"..."}]</span></div>`;
     }
 
     if(type === "select"){
         const opts = options.map(option => Array.isArray(option) ? option : [option, option]);
-        return `<div class="field"><label>${label}</label><select name="${name}">${opts.map(([optValue, optLabel]) => `<option value="${optValue}" ${optValue === safeValue ? "selected" : ""}>${optLabel}</option>`).join("")}</select></div>`;
+        return `<div class="field"><label>${label}</label><select autocomplete="off" name="${name}">${opts.map(([optValue, optLabel]) => `<option value="${optValue}" ${optValue === safeValue ? "selected" : ""}>${optLabel}</option>`).join("")}</select></div>`;
     }
 
     if(type === "boolean"){
-        return `<div class="field"><label>${label}</label><select name="${name}"><option value="false" ${!safeValue ? "selected" : ""}>No</option><option value="true" ${safeValue ? "selected" : ""}>Sí</option></select></div>`;
+        return `<div class="field"><label>${label}</label><select autocomplete="off" name="${name}"><option value="false" ${!safeValue ? "selected" : ""}>No</option><option value="true" ${safeValue ? "selected" : ""}>Sí</option></select></div>`;
     }
 
     if(type === "image"){
         const preview = safeValue ? `<img src="${escapeHtml(assetUrl(safeValue))}" alt="${label}" style="width:100%;max-width:220px;height:120px;object-fit:cover;border-radius:6px;border:1px solid var(--border-2);margin-top:10px;">` : "";
-        return `<div class="field${full}"><label>${label}</label><div style="display:flex;gap:8px;align-items:center;"><input name="${name}" type="text" value="${escapeHtml(safeValue)}" placeholder="Ruta o URL de imagen" style="flex:1;"><button type="button" class="btn danger small" title="Eliminar imagen" onclick="this.closest('div').querySelector('input[type=text]').value=''; this.closest('.field').querySelector('input[type=file]').value='';">🗑️</button></div><input name="${name}File" type="file" accept="image/*"><span class="help">Puedes pegar una ruta relativa, una URL o subir una imagen a Firebase Storage.</span>${preview}</div>`;
+        return `<div class="field${full}"><label>${label}</label><div style="display:flex;gap:8px;align-items:center;"><input autocomplete="off" name="${name}" type="text" value="${escapeHtml(safeValue)}" placeholder="Ruta o URL de imagen" style="flex:1;"><button type="button" class="btn danger small" title="Eliminar imagen" onclick="this.closest('div').querySelector('input[type=text]').value=''; this.closest('.field').querySelector('input[type=file]').value='';">🗑️</button></div><input autocomplete="off" name="${name}File" type="file" accept="image/*"><span class="help">Puedes pegar una ruta relativa, una URL o subir una imagen a Firebase Storage.</span>${preview}</div>`;
     }
 
     if(type === "imageurl"){
-        return `<div class="field"><label>${label}</label><div style="display:flex;gap:8px;align-items:center;"><input name="${name}" type="text" value="${escapeHtml(safeValue)}" placeholder="URL de la imagen" style="flex:1;"><button type="button" class="btn danger small" title="Eliminar imagen" onclick="this.closest('div').querySelector('input[type=text]').value=''; this.closest('.field').querySelector('input[type=file]').value='';">🗑️</button></div><input name="${name}File" type="file" accept="image/*" style="margin-top:6px;font-size:11px;"><span class="help">Pegá una URL o subí un archivo pequeño desde tu dispositivo.</span></div>`;
+        return `<div class="field"><label>${label}</label><div style="display:flex;gap:8px;align-items:center;"><input autocomplete="off" name="${name}" type="text" value="${escapeHtml(safeValue)}" placeholder="URL de la imagen" style="flex:1;"><button type="button" class="btn danger small" title="Eliminar imagen" onclick="this.closest('div').querySelector('input[type=text]').value=''; this.closest('.field').querySelector('input[type=file]').value='';">🗑️</button></div><input autocomplete="off" name="${name}File" type="file" accept="image/*" style="margin-top:6px;font-size:11px;"><span class="help">Pegá una URL o subí un archivo pequeño desde tu dispositivo.</span></div>`;
     }
 
     if(type === "lineup"){
@@ -5887,22 +5887,22 @@ function fieldHtml(field, value){
     }
 
     if(type === "images"){
-        return `<div class="field${full}" data-images-field="${name}"><label>${label}</label><div class="images-thumbs" id="${name}-thumbs"></div><input name="${name}_keep" type="hidden" value="[]"><input name="${name}File" type="file" accept="image/*" multiple><span class="help">Podés subir varias imágenes juntas. Tocá ✕ en una miniatura para sacarla.</span></div>`;
+        return `<div class="field${full}" data-images-field="${name}"><label>${label}</label><div class="images-thumbs" id="${name}-thumbs"></div><input name="${name}_keep" type="hidden" value="[]"><input autocomplete="off" name="${name}File" type="file" accept="image/*" multiple><span class="help">Podés subir varias imágenes juntas. Tocá ✕ en una miniatura para sacarla.</span></div>`;
     }
 
     if(type === "userlink"){
-        return `<div class="field" data-userlink-field="${name}"><label>${label}</label><select name="${name}" data-userlink-select disabled><option value="">Cargando cuentas...</option></select><span class="help">Solo cuentas con rol creador o influencer. Una vez vinculada, esa cuenta puede editar su descripción y redes desde su portal (Creadores o Influencers según su rol).</span></div>`;
+        return `<div class="field" data-userlink-field="${name}"><label>${label}</label><select autocomplete="off" name="${name}" data-userlink-select disabled><option value="">Cargando cuentas...</option></select><span class="help">Solo cuentas con rol creador o influencer. Una vez vinculada, esa cuenta puede editar su descripción y redes desde su portal (Creadores o Influencers según su rol).</span></div>`;
     }
 
     if(type === "competicionSelect"){
-        return `<div class="field" data-competicion-field="${name}"><label>${label}</label><select name="${name}" data-competicion-select disabled><option value="">Cargando competiciones...</option></select><span class="help">Elegí la competición que ya inscribiste (marcada con "Es la inscripción..." arriba) para que esta partida quede agrupada con ella. Dejalo en "Ninguna" si esta partida no pertenece a ninguna.</span></div>`;
+        return `<div class="field" data-competicion-field="${name}"><label>${label}</label><select autocomplete="off" name="${name}" data-competicion-select disabled><option value="">Cargando competiciones...</option></select><span class="help">Elegí la competición que ya inscribiste (marcada con "Es la inscripción..." arriba) para que esta partida quede agrupada con ella. Dejalo en "Ninguna" si esta partida no pertenece a ninguna.</span></div>`;
     }
 
     if(type === "privateEmail"){
-        return `<div class="field" data-private-email-field="${name}"><label>${label}</label><input name="${name}" type="email" value="" placeholder="Cargando..." disabled><span class="help">Se guarda aparte, en una subcolección visible solo para staff (no viaja en la tarjeta pública).</span></div>`;
+        return `<div class="field" data-private-email-field="${name}"><label>${label}</label><input autocomplete="email" name="${name}" type="email" value="" placeholder="Cargando..." disabled><span class="help">Se guarda aparte, en una subcolección visible solo para staff (no viaja en la tarjeta pública).</span></div>`;
     }
 
-    return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${escapeHtml(safeValue)}"></div>`;
+    return `<div class="field"><label>${label}</label><input autocomplete="off" name="${name}" type="${type}" value="${escapeHtml(safeValue)}"></div>`;
 }
 
 function userFieldHtml(name, value, disabled = false){
@@ -5920,7 +5920,7 @@ function userFieldHtml(name, value, disabled = false){
     <div style="display:flex;flex-wrap:wrap;gap:14px;">
         ${options.map(([optValue, optLabel]) => `
         <label style="display:flex;align-items:center;gap:6px;font-weight:normal;">
-            <input type="checkbox" name="roles" value="${optValue}" ${selected.includes(optValue) ? "checked" : ""} ${disabled ? "disabled" : ""} style="width:auto;">
+            <input autocomplete="off" type="checkbox" name="roles" value="${optValue}" ${selected.includes(optValue) ? "checked" : ""} ${disabled ? "disabled" : ""} style="width:auto;">
             <span>${optLabel}</span>
         </label>`).join("")}
     </div>
@@ -5931,7 +5931,7 @@ function userFieldHtml(name, value, disabled = false){
         return `
 <div class="field">
     <label>Equipo (solo capitán/jugador)</label>
-    <select name="equipoJuego" ${disabled ? "disabled" : ""}>
+    <select autocomplete="off" name="equipoJuego" ${disabled ? "disabled" : ""}>
         <option value="" ${!safeValue ? "selected" : ""}>Sin equipo</option>
         <option value="valorant" ${safeValue === "valorant" ? "selected" : ""}>Valorant Principal</option>
         <option value="fifa" ${safeValue === "fifa" ? "selected" : ""}>EA FC</option>
@@ -5943,13 +5943,13 @@ function userFieldHtml(name, value, disabled = false){
         return `
 <div class="field">
     <label style="display:flex;align-items:center;gap:10px;">
-        <input name="active" type="checkbox" ${safeValue ? "checked" : ""} ${disabled ? "disabled" : ""} style="width:auto;">
+        <input autocomplete="off" name="active" type="checkbox" ${safeValue ? "checked" : ""} ${disabled ? "disabled" : ""} style="width:auto;">
         <span>Activo</span>
     </label>
 </div>`;
     }
 
-    return `<div class="field"><label>${name === "displayName" ? "Nombre" : name}</label><input name="${name}" type="text" value="${escapeHtml(safeValue)}" ${disabled ? "disabled" : ""}></div>`;
+    return `<div class="field"><label>${name === "displayName" ? "Nombre" : name}</label><input autocomplete="off" name="${name}" type="text" value="${escapeHtml(safeValue)}" ${disabled ? "disabled" : ""}></div>`;
 }
 
 let creadoresLinkCache = null;
@@ -6277,7 +6277,7 @@ function openItemModal(id = null, data = {}){
         formFields.innerHTML = `
 <div class="field">
     <label>Email</label>
-    <input name="email" type="email" value="${escapeHtml(data.email || "")}" ${isNew ? "" : "disabled"}>
+    <input autocomplete="email" name="email" type="email" value="${escapeHtml(data.email || "")}" ${isNew ? "" : "disabled"}>
     ${isNew ? '<span class="help">Se crea la cuenta de acceso (Firebase Auth) automáticamente al guardar — no hace falta pasar por Firebase Console.</span>' : ""}
 </div>
 ${userFieldHtml("displayName", getUsersFieldValue(data, "displayName"))}
