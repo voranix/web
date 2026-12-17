@@ -227,24 +227,7 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
 .field.full{ grid-column:1 / -1; }
 .help{ color:var(--muted); font-size:12px; line-height:1.5; }
 .modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:20px; flex-wrap:wrap; }
-.dashboard-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-.dashboard-card{ padding:22px; border-top:3px solid var(--morado); transition:transform var(--ease), box-shadow var(--ease), border-color var(--ease); }
-.dashboard-card:hover{ transform:translateY(-2px); box-shadow:var(--shadow-md); border-top-color:var(--naranja); }
-.dashboard-card-wide{ grid-column:1 / -1; }
-.dashboard-card h3{ font-size:14px; margin-bottom:16px; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); font-weight:700; }
-.dashboard-list{ display:flex; flex-direction:column; gap:8px; list-style:none; }
-.dashboard-list li{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:11px 13px; background:rgba(255,255,255,.03); border-radius:var(--radius-sm); font-size:13px; transition:background var(--ease); }
-.dashboard-list li:hover{ background:rgba(255,255,255,.05); }
-.dashboard-list strong{ color:#fff; }
 .dashboard-tag{ font-size:10.5px; letter-spacing:.5px; text-transform:uppercase; color:var(--morado-light); background:rgba(123,44,255,.15); border:1px solid rgba(123,44,255,.4); border-radius:20px; padding:3px 9px; white-space:nowrap; font-weight:700; }
-.dashboard-meta{ color:var(--muted); font-size:12px; margin-left:auto; }
-.dashboard-highlight{ color:#fff; font-weight:700; margin-bottom:12px; }
-.dashboard-empty{ color:var(--muted); font-size:13px; padding:8px 0; }
-.dashboard-tag-alerta{ color:var(--danger); background:rgba(255,59,92,.15); border-color:rgba(255,59,92,.4); }
-.dashboard-card-mini{ padding:14px 22px; }
-.dashboard-mini{ font-size:12.5px; color:#ddd; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.dashboard-mini.muted{ color:var(--muted); }
-@media(max-width:900px){ .dashboard-grid{ grid-template-columns:1fr; } }
 
 .comunicados-groups{ display:flex; flex-wrap:wrap; gap:10px; }
 .comunicados-group-chip{
@@ -266,8 +249,8 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
 .comunicados-row-email{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; }
 .comunicados-tag{ font-size:10px; letter-spacing:.5px; text-transform:uppercase; color:var(--morado-light); background:rgba(123,44,255,.15); border:1px solid rgba(123,44,255,.4); border-radius:20px; padding:2px 9px; white-space:nowrap; flex-shrink:0; font-weight:700; }
 
-/* Barra de tabs tipo "segmented control" — se usa en Tablero
-   (Ideas/Tareas), Rivals (Alianzas/Actividades/Puntajes/Temporada) y
+/* Barra de tabs tipo "segmented control" — se usa en Rivals
+   (Alianzas/Actividades/Puntajes/Temporada), Métricas y
    Overlay (General/Comandos/Códigos): antes era una fila suelta de
    botones .btn normales, que se leía más como un grupo de acciones al
    azar que como una navegación de pestañas. Ahora vive dentro de un
@@ -284,150 +267,7 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
 .tablero-tabs .btn.secondary{ background:transparent; border-color:transparent; }
 .tablero-tabs .btn.secondary:hover{ background:var(--surface-hover); border-color:transparent; }
 
-/* Tablero de ideas: pizarra libre (notas, áreas de trabajo, dibujo a mano) */
-.pizarra-toolbar{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:14px; }
-.pizarra-tools{ display:flex; gap:6px; flex-wrap:wrap; }
-.pizarra-tool{ background:var(--card); border:1px solid var(--border); color:#ddd; border-radius:var(--radius-sm); padding:8px 12px; font-size:12px; cursor:pointer; display:flex; align-items:center; gap:6px; transition:border-color var(--ease), background var(--ease), color var(--ease); }
-.pizarra-tool:hover{ border-color:var(--morado); color:#fff; }
-.pizarra-tool.active{ background:rgba(123,44,255,.18); border-color:var(--morado); color:#fff; }
-.ideas-color-picker{ display:flex; gap:8px; }
-.idea-color-dot{ width:22px; height:22px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0; transition:transform var(--ease); }
-.idea-color-dot:hover{ transform:scale(1.1); }
-.idea-color-dot.active{ border-color:#fff; }
-.pizarra-hint{ font-size:11px; color:var(--muted); width:100%; }
-.pizarra-wrap{ overflow:auto; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--surface); max-height:80vh; }
-.pizarra-canvas{
-    position:relative; width:2400px; height:1500px;
-    background-image:radial-gradient(circle, #23233a 1.5px, transparent 1.5px);
-    background-size:24px 24px;
-}
-.pizarra-canvas.tool-nota,.pizarra-canvas.tool-area{ cursor:crosshair; }
-.pizarra-canvas.tool-lapiz{ cursor:cell; }
-.pizarra-area{ position:absolute; border:2px dashed; border-radius:var(--radius-md); background:rgba(255,255,255,.03); }
-.pizarra-area-title{ position:absolute; top:-12px; left:12px; background:var(--surface-2); padding:0 8px; font-size:12px; font-weight:700; color:#fff; border:none; outline:none; max-width:80%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; border-radius:4px; }
-.pizarra-area-title[contenteditable="true"]{ white-space:pre-wrap; cursor:text; }
-.pizarra-area-actions{ position:absolute; top:-13px; right:8px; display:flex; gap:4px; }
-.pizarra-area-edit,.pizarra-area-del{ background:var(--surface-2); border:none; color:var(--muted); cursor:pointer; font-size:12px; padding:1px 5px; border-radius:4px; transition:color var(--ease); }
-.pizarra-area-edit:hover{ color:#fff; }
-.pizarra-area-del:hover{ color:var(--danger); }
-.pizarra-nota{ position:absolute; width:180px; min-height:110px; border:1px solid; border-radius:var(--radius-sm); padding:10px 10px 22px; box-shadow:var(--shadow-md); cursor:grab; touch-action:none; }
-.pizarra-nota.dragging{ cursor:grabbing; z-index:40; opacity:.9; }
-.pizarra-nota-text{ font-size:13px; color:#fff; line-height:1.5; white-space:pre-wrap; word-break:break-word; outline:none; min-height:60px; cursor:text; padding-right:38px; }
-.pizarra-nota-author{ position:absolute; bottom:6px; left:10px; font-size:10px; color:rgba(255,255,255,.55); }
-.pizarra-nota-actions{ position:absolute; top:4px; right:6px; display:flex; gap:2px; }
-.pizarra-nota-edit,.pizarra-nota-del{ background:none; border:none; color:rgba(255,255,255,.55); cursor:pointer; font-size:12px; padding:2px 5px; transition:color var(--ease); }
-.pizarra-nota-edit:hover{ color:#fff; }
-.pizarra-nota-del:hover{ color:var(--danger); }
-.pizarra-svg{ position:absolute; inset:0; width:100%; height:100%; }
-.pizarra-stroke-del{ position:absolute; width:18px; height:18px; border-radius:50%; background:var(--surface-2); border:1px solid var(--muted); color:var(--muted); font-size:10px; line-height:16px; text-align:center; cursor:pointer; padding:0; transition:color var(--ease), border-color var(--ease); }
-.pizarra-stroke-del:hover{ color:var(--danger); border-color:var(--danger); }
-.pizarra-resize-handle{
-    position:absolute; right:1px; bottom:1px; width:15px; height:15px; cursor:nwse-resize; z-index:3;
-    background:
-        linear-gradient(135deg, transparent 0 40%, rgba(255,255,255,.45) 40% 46%, transparent 46% 56%, rgba(255,255,255,.45) 56% 62%, transparent 62%);
-    opacity:.55; touch-action:none; transition:opacity var(--ease);
-}
-.pizarra-resize-handle:hover{ opacity:1; }
-.pizarra-imagen{ position:absolute; border-radius:var(--radius-sm); overflow:hidden; box-shadow:var(--shadow-md); cursor:grab; touch-action:none; border:1px solid var(--border); }
-.pizarra-imagen.dragging{ cursor:grabbing; z-index:40; opacity:.9; }
-.pizarra-imagen img{ width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
-.pizarra-imagen-actions{ position:absolute; top:4px; right:6px; display:flex; gap:2px; z-index:2; }
-.pizarra-imagen-del{ background:rgba(0,0,0,.5); border:none; border-radius:4px; color:#fff; cursor:pointer; font-size:12px; padding:2px 6px; transition:color var(--ease); }
-.pizarra-imagen-del:hover{ color:var(--danger); }
-@media(max-width:768px){ .pizarra-wrap{ max-height:65vh; } }
 
-/* Tablero de tareas (estilo Trello/Jira, 4 columnas con drag & drop) */
-.tareas-toolbar{ display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:18px; flex-wrap:wrap; }
-.tareas-filter{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); font-weight:normal; }
-.tareas-filter input{ width:auto; }
-.tareas-board{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; align-items:start; }
-.tareas-column{ background:rgba(255,255,255,.02); border:1px solid var(--border); border-radius:var(--radius-md); padding:14px; min-height:200px; }
-.tareas-column h4{ font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); margin-bottom:14px; display:flex; align-items:center; gap:6px; font-weight:700; }
-.tareas-column-count{ color:var(--morado-light); }
-.tareas-column-list{ display:flex; flex-direction:column; gap:10px; min-height:40px; }
-.tareas-empty{ color:var(--muted); font-size:12px; text-align:center; padding:16px 0; }
-.tarea-card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px; cursor:grab; transition:border-color var(--ease), transform var(--ease), box-shadow var(--ease); }
-.tarea-card:hover{ border-color:var(--morado); transform:translateY(-2px); box-shadow:var(--shadow-sm); }
-.tarea-card.is-mine{ border-left:3px solid var(--morado); }
-.tarea-titulo{ color:#fff; font-size:13px; font-weight:600; margin-bottom:4px; }
-.tarea-desc{ color:var(--muted); font-size:12px; margin-bottom:8px; line-height:1.5; }
-.tarea-footer{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; }
-.tarea-responsable{ font-size:11px; color:var(--morado-light); background:rgba(123,44,255,.12); border-radius:20px; padding:3px 9px; max-width:160px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.tarea-actions{ display:flex; gap:2px; flex-shrink:0; }
-.tarea-actions button{ background:none; border:none; color:var(--muted); cursor:pointer; font-size:12px; padding:3px 6px; border-radius:5px; transition:background var(--ease), color var(--ease); }
-.tarea-actions button:hover{ color:#fff; background:var(--surface-2); }
-.tarea-fecha{ font-size:11px; color:var(--muted); margin-bottom:8px; }
-.tarea-fecha.is-vencida{ color:var(--danger); font-weight:700; }
-.tarea-responsables-list{ display:flex; flex-wrap:wrap; gap:12px; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); }
-.tarea-responsables-list label{ display:flex; align-items:center; gap:6px; font-weight:normal; font-size:13px; }
-.tarea-responsables-list label input{ width:auto; }
-.tarea-responsables-list label.tarea-todos{ padding-right:12px; border-right:1px solid var(--border); font-weight:700; }
-
-/* Voranix Rivals (admin: Alianzas / Puntajes / Configuración) */
-.rivals-denied{ color:var(--muted); padding:20px 0; }
-.rivals-toolbar{ display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:18px; flex-wrap:wrap; }
-.rivals-actividades-filtros{ display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
-.rivals-actividades-filtros select{ width:auto; min-width:160px; }
-.rivals-import-table-wrap{ max-height:50vh; overflow:auto; border:1px solid var(--border); border-radius:var(--radius-sm); margin-top:12px; }
-.rivals-import-table{ width:100%; border-collapse:collapse; font-size:12px; }
-.rivals-import-table th, .rivals-import-table td{ padding:8px 10px; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap; }
-.rivals-import-table td:nth-child(3), .rivals-import-table td:nth-child(7){ white-space:normal; }
-.rivals-import-table .import-ok{ color:var(--ok); font-weight:700; }
-.rivals-import-table .import-fail{ color:var(--danger); font-weight:700; }
-.rivals-import-table tr.import-row-fail{ opacity:.6; }
-.rivals-alianzas-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
-.rivals-alianza-card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px; border-top:4px solid var(--morado); transition:transform var(--ease), box-shadow var(--ease); }
-.rivals-alianza-card:hover{ transform:translateY(-2px); box-shadow:var(--shadow-sm); }
-.rivals-alianza-head{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
-.rivals-alianza-head img{ width:40px; height:40px; border-radius:var(--radius-sm); object-fit:cover; background:var(--surface); }
-.rivals-alianza-head h4{ color:#fff; font-size:15px; }
-.rivals-color-dot{ width:14px; height:14px; border-radius:50%; display:inline-block; flex-shrink:0; }
-.rivals-miembros-count{ color:var(--muted); font-size:12px; margin-bottom:10px; }
-.rivals-miembro-row{ display:flex; gap:8px; margin-bottom:8px; align-items:center; }
-.rivals-miembro-row select{ flex:1; min-width:0; }
-.rivals-puntos-summary{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
-.rivals-puntos-summary-card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius-md); padding:14px 18px; flex:1; min-width:180px; }
-.rivals-puntos-summary-card h4{ font-size:13px; color:#fff; margin-bottom:4px; display:flex; align-items:center; gap:8px; }
-.rivals-puntos-summary-card .total{ font-size:22px; font-weight:700; color:#fff; }
-.rivals-punto-row{ display:flex; align-items:center; gap:10px; padding:10px 12px; background:rgba(255,255,255,.03); border-radius:var(--radius-sm); margin-bottom:8px; flex-wrap:wrap; }
-.rivals-punto-row .rivals-punto-alianza{ font-size:11px; padding:3px 9px; border-radius:20px; color:#fff; font-weight:700; }
-.rivals-punto-row .rivals-punto-cat{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
-.rivals-punto-row .rivals-punto-titulo{ color:#fff; font-weight:600; flex:1; min-width:160px; }
-.rivals-punto-row .rivals-punto-puntos{ font-weight:700; color:var(--morado-light); }
-.rivals-punto-row .rivals-punto-actions{ display:flex; gap:2px; }
-.rivals-punto-row .rivals-punto-actions button{ background:none; border:none; color:var(--muted); cursor:pointer; font-size:12px; padding:3px 6px; border-radius:5px; transition:background var(--ease), color var(--ease); }
-.rivals-punto-row .rivals-punto-actions button:hover{ color:#fff; background:var(--surface-2); }
-
-/* Actividades (calendario de Rivals) */
-[data-modo-config]{ display:none; }
-.rivals-actividad-row{ display:flex; align-items:center; gap:10px; padding:12px; background:rgba(255,255,255,.03); border-radius:var(--radius-sm); margin-bottom:8px; flex-wrap:wrap; }
-.rivals-actividad-estado{ font-size:10px; text-transform:uppercase; letter-spacing:.5px; padding:3px 9px; border-radius:20px; font-weight:700; }
-.rivals-actividad-estado.activa{ background:rgba(0,200,83,.15); color:#00c853; border:1px solid rgba(0,200,83,.4); }
-.rivals-actividad-estado.proxima{ background:rgba(0,184,212,.15); color:#00b8d4; border:1px solid rgba(0,184,212,.4); }
-.rivals-actividad-estado.finalizada{ background:rgba(255,255,255,.06); color:var(--muted); border:1px solid var(--border-2); }
-.rivals-actividad-titulo{ color:#fff; font-weight:600; flex:1; min-width:180px; }
-.rivals-actividad-fecha{ font-size:11px; color:var(--muted); }
-.rivals-actividad-modo{ font-size:10px; color:var(--morado-light); text-transform:uppercase; letter-spacing:.5px; }
-.rivals-actividad-actions{ display:flex; gap:2px; }
-.rivals-actividad-actions button{ background:none; border:none; color:var(--muted); cursor:pointer; font-size:12px; padding:3px 6px; border-radius:5px; transition:background var(--ease), color var(--ease); }
-.rivals-actividad-actions button:hover{ color:#fff; background:var(--surface-2); }
-.actividad-bono-row,.actividad-puesto-row{ display:flex; gap:8px; margin-bottom:8px; align-items:center; }
-.actividad-bono-row input[type="text"],.actividad-puesto-row input[type="text"]{ flex:1; }
-.actividad-bono-row input[type="number"],.actividad-puesto-row input[type="number"]{ width:100px; }
-.juego-tuple-row{ display:flex; gap:8px; margin-bottom:8px; align-items:center; }
-.juego-tuple-row input[type="text"]{ flex:1; min-width:0; }
-.juego-advanced{ margin-top:18px; border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px 14px; }
-.juego-advanced summary{ cursor:pointer; color:var(--muted); font-size:13px; }
-.juego-advanced[open] summary{ margin-bottom:12px; color:#fff; }
-.juego-advanced .form-grid{ margin-top:0; }
-.rivals-resultado-alianza-row{ display:flex; align-items:center; gap:10px; padding:10px 12px; background:rgba(255,255,255,.03); border-radius:var(--radius-sm); margin-bottom:8px; }
-.rivals-resultado-alianza-row strong{ min-width:140px; color:#fff; }
-.rivals-resultado-alianza-row input[type="number"]{ width:90px; }
-.rivals-resultado-bono-list{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
-.rivals-resultado-bono-list label{ display:flex; align-items:center; gap:6px; font-size:12px; font-weight:normal; color:var(--muted); }
-.rivals-resultado-bono-list input{ width:60px; }
-@media(max-width:1100px){ .tareas-board{ grid-template-columns:repeat(2,1fr); } }
-@media(max-width:640px){ .tareas-board{ grid-template-columns:1fr; } }
 .sidebar-backdrop{ display:none; }
 @media(max-width:1024px){
     .admin-shell{ grid-template-columns:1fr; }
@@ -534,7 +374,7 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
                 <button id="hamburger" class="hamburger" type="button">☰</button>
                 <button id="sidebar-collapse" class="sidebar-collapse" type="button">Ocultar menú</button>
                 <div>
-                    <strong id="section-title">Dashboard</strong>
+                    <strong id="section-title">Comunicados</strong>
                     <div class="muted" id="section-subtitle">Administración de contenido</div>
                 </div>
             </div>
@@ -597,43 +437,6 @@ td.select-col,th.select-col{ width:40px; text-align:center; }
         <div class="modal-actions">
             <button class="btn secondary" type="button" id="cancel-message-modal">Cancelar</button>
             <button class="btn" type="submit" id="send-message-btn">Enviar</button>
-        </div>
-    </form>
-</div>
-
-<div id="tarea-modal" class="modal hidden">
-    <form id="tarea-form" class="modal-card">
-        <div class="modal-head">
-            <h2 id="tarea-modal-title">Nueva tarea</h2>
-            <button class="btn secondary small" type="button" id="close-tarea-modal">Cerrar</button>
-        </div>
-        <div class="form-grid">
-            <div class="field full">
-                <label>Título</label>
-                <input autocomplete="off" name="titulo" type="text" required placeholder="Ej: Preparar overlay para el torneo">
-            </div>
-            <div class="field full">
-                <label>Descripción</label>
-                <textarea autocomplete="off" name="descripcion" placeholder="Detalles opcionales..."></textarea>
-            </div>
-            <div class="field full">
-                <label>Responsables</label>
-                <div id="tarea-responsables-list" class="tarea-responsables-list"></div>
-            </div>
-            <div class="field">
-                <label for="tarea-estado-select">Estado</label>
-                <select autocomplete="off" name="estado" id="tarea-estado-select" aria-label="Estado"></select>
-            </div>
-            <div class="field">
-                <label for="tarea-fecha-input">Fecha límite</label>
-                <input autocomplete="off" type="date" name="fechaLimite" id="tarea-fecha-input">
-            </div>
-        </div>
-        <div id="tarea-error" class="error"></div>
-        <div class="modal-actions">
-            <button class="btn danger small hidden" type="button" id="tarea-delete-btn">Eliminar</button>
-            <button class="btn secondary" type="button" id="cancel-tarea-modal">Cancelar</button>
-            <button class="btn" type="submit">Guardar</button>
         </div>
     </form>
 </div>
@@ -1471,14 +1274,8 @@ const sections = {
         label: "Overlay",
         singleton: true
     },
-    dashboard: {
-        label: "Bienvenida"
-    },
     comunicados: {
         label: "Comunicados"
-    },
-    tablero: {
-        label: "Tablero"
     },
     rivals: {
         label: "Voranix Rivals"
@@ -1492,19 +1289,18 @@ const sections = {
 };
 
 const NAV_GROUPS = [
-    { label: "Inicio", keys: ["dashboard", "comunicados", "tablero"] },
-    { label: "Campeonatos y equipos", keys: ["rivals", "juegos", "valorant", "fifa", "actividadValorant", "actividadFifa"] },
-    { label: "Personas y contenido", keys: ["streamers", "streamersMetricas", "influencers", "staff", "proyectos", "erineoParticipantes", "patrocinadores"] },
-    { label: "Mensajes y configuración", keys: ["mensajes", "reportes", "overlay", "users"] }
+    { label: "Contenido de la página", keys: ["proyectos", "patrocinadores", "staff", "juegos", "erineoParticipantes"] },
+    { label: "Campeonatos y equipos", keys: ["rivals", "valorant", "fifa", "actividadValorant", "actividadFifa"] },
+    { label: "Creadores", keys: ["streamers", "streamersMetricas", "influencers"] },
+    { label: "Mensajes y avisos", keys: ["comunicados", "mensajes", "reportes"] },
+    { label: "Configuración", keys: ["overlay", "users"] }
 ];
 
 // Una frase en lenguaje simple: qué se hace en cada sección. Se muestra
 // arriba de cada pantalla para que cualquiera sepa para qué sirve sin
 // tener que adivinar.
 const SECTION_HELP = {
-    dashboard: "Tu resumen del día: lo pendiente, los próximos eventos y lo último que se cambió.",
     comunicados: "Envía un aviso a un grupo de personas (por ejemplo, todo el staff o los streamers).",
-    tablero: "Lista de tareas del equipo: qué falta, quién lo hace y para cuándo.",
     rivals: "Campeonato Rivals: puntos de cada equipo y actividades de la temporada.",
     juegos: "Juegos que se muestran en la página.",
     valorant: "Jugadores del equipo de Valorant. Para agregar uno, usa Agregar.",
@@ -1527,9 +1323,7 @@ const SECTION_HELP = {
 // Icono + nombre corto para el nav lateral (compacto). Si una key no está
 // acá, se usa sections[key].label completo como fallback.
 const NAV_META = {
-    dashboard: { icon: "🏠", short: "Inicio" },
     comunicados: { icon: "📣", short: "Comunicados" },
-    tablero: { icon: "🗒️", short: "Tablero" },
     rivals: { icon: "⚔️", short: "Rivals" },
     juegos: { icon: "🎮", short: "Juegos" },
     valorant: { icon: "🔫", short: "Equipo Valorant" },
@@ -1549,16 +1343,6 @@ const NAV_META = {
     users: { icon: "👤", short: "Cuentas de acceso" }
 };
 
-// Colecciones cuyas altas recientes se resumen en el dashboard de bienvenida.
-const DASHBOARD_FEED_COLLECTIONS = [
-    { collection: "rosters", icon: "🎮", label: "Roster", nameField: "nombre" },
-    { collection: "streamers", icon: "📺", label: "Streamer", nameField: "nombre" },
-    { collection: "influencers", icon: "⭐", label: "Influencer", nameField: "nombre" },
-    { collection: "staff", icon: "🛡️", label: "Staff", nameField: "nombre" },
-    { collection: "proyectos", icon: "📁", label: "Proyecto", nameField: "titulo" },
-    { collection: "sponsors", icon: "🤝", label: "Sponsor", nameField: "nombre" }
-];
-
 const OVERLAY_FIELDS = [
     ["timerLabel", "Etiqueta del timer", "text"],
     ["timerFecha", "Fecha/hora del timer", "datetime-local"],
@@ -1569,7 +1353,7 @@ const OVERLAY_FIELDS = [
 
 let currentUser = null;
 let currentProfile = null;
-let currentSection = "dashboard";
+let currentSection = "comunicados";
 let unsubscribeList = null;
 let metricasRango = "7d"; // "7d" | "mes" — se mantiene al abrir/cerrar detalle
 let metricasFiltro = "todos"; // "todos" | "cumple" | "no-cumple"
@@ -1609,9 +1393,6 @@ const messageModal = document.getElementById("message-modal");
 const messageForm = document.getElementById("message-form");
 const messageError = document.getElementById("message-error");
 const messageRecipientsInfo = document.getElementById("message-recipients-info");
-const tareaModal = document.getElementById("tarea-modal");
-const tareaForm = document.getElementById("tarea-form");
-const tareaError = document.getElementById("tarea-error");
 const juegoModal = document.getElementById("juego-modal");
 const juegoForm = document.getElementById("juego-form");
 const juegoError = document.getElementById("juego-error");
@@ -1690,8 +1471,8 @@ function showAdmin(){
     userEmail.textContent = currentProfile.email || currentUser.email;
     roleBadge.textContent = rolesLabel(profileRoles(currentProfile)).toUpperCase();
     buildNav();
-    // Un link de notificación puede traer #tablero (o cualquier otra
-    // sección) para llevar directo ahí en vez de dejar caer en Dashboard.
+    // Un link (por ejemplo de notificación) puede traer #seccion para llevar
+    // directo ahí en vez de dejar caer en la primera pantalla.
     const hashSection = location.hash.replace("#", "");
     if(hashSection && sections[hashSection]){
         currentSection = hashSection;
@@ -1706,7 +1487,7 @@ function visibleSectionKeys(){
     if(isCapitan() && !isStaff()){
         const juego = currentProfile?.equipoJuego || "";
         const actividadKey = juego ? "actividad" + juego.charAt(0).toUpperCase() + juego.slice(1) : "";
-        return ["dashboard", "comunicados", juego, actividadKey].filter(key => sections[key]);
+        return ["comunicados", juego, actividadKey].filter(key => sections[key]);
     }
     return Object.keys(sections);
 }
@@ -1768,9 +1549,9 @@ function buildNav(){
 function selectSection(key){
     const keys = visibleSectionKeys();
     if(key === "users" || key === "rivals" || key === "juegos"){
-        if(!isAdmin()) key = keys[0] || "dashboard";
+        if(!isAdmin()) key = keys[0] || "comunicados";
     }else if(!keys.includes(key)){
-        key = keys[0] || "dashboard";
+        key = keys[0] || "comunicados";
     }
     currentSection = key;
     buildNav();
@@ -1779,9 +1560,7 @@ function selectSection(key){
     if(unsubscribeList) unsubscribeList();
     if(usersRefreshInterval){ clearInterval(usersRefreshInterval); usersRefreshInterval = null; }
     if(key === "users") renderUsers();
-    else if(key === "dashboard") renderDashboardSection();
     else if(key === "comunicados") renderComunicadosSection();
-    else if(key === "tablero") renderTableroSection("tareas");
     else if(key === "rivals") renderRivalsSection("alianzas");
     else if(key === "juegos") renderJuegosSection();
     else if(key === "overlay") renderOverlaySection("general");
@@ -2033,14 +1812,7 @@ ${section.fields.map(field => `<td data-label="${escapeHtml(field[1])}">${
     });
 }
 
-const JUEGO_DASH_LABELS = { valorant: "Valorant A", fifa: "FIFA" };
-
-function relativeTime(timestamp){
-    if(!timestamp || typeof timestamp.toDate !== "function") return "";
-    return relativeTimeFromDate(timestamp.toDate());
-}
-
-// Igual que relativeTime pero para fechas planas (Date o string ISO), como
+// Igual que el texto de "hace X" pero para fechas planas (Date o string ISO), como
 // las que devuelve Firebase Auth (lastSignInTime/creationTime), que no son
 // Timestamps de Firestore.
 function relativeTimeFromDate(dateInput){
@@ -2058,196 +1830,6 @@ function relativeTimeFromDate(dateInput){
 }
 
 // Misma lógica de parseo que roster-activity.js, para ordenar próximos eventos.
-function parseActividadDate(item){
-    const dateStr = item.fechaInicio || item.fechaFin;
-    if(!dateStr) return null;
-    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateStr);
-    if(!match) return null;
-    let hours = 0, minutes = 0;
-    if(item.hora){
-        const horaMatch = /^(\d{2}):(\d{2})/.exec(item.hora);
-        if(horaMatch){ hours = Number(horaMatch[1]); minutes = Number(horaMatch[2]); }
-    }
-    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), hours, minutes);
-}
-
-async function loadDashboardTareas(){
-    const el = document.getElementById("dash-tareas");
-    if(!el) return;
-    try{
-        const tareasSnap = await getDocs(collection(db, "tareas"));
-        const misTareas = tareasSnap.docs
-            .map(d => ({ id: d.id, ...d.data() }))
-            .filter(t => (t.estado || "pendiente") !== "hecho" && tareaEsMia(t))
-            .sort((a, b) => (a.fechaLimite || "9999").localeCompare(b.fechaLimite || "9999"));
-
-        if(!misTareas.length){
-            el.innerHTML = `<p class="dashboard-empty">No tenés tareas pendientes en el tablero. 🎉</p>`;
-            return;
-        }
-
-        const estadoLabels = Object.fromEntries(TAREA_ESTADOS);
-        const tareasHtml = misTareas.slice(0, 6).map(t => `
-<li>
-    <span class="dashboard-tag${tareaVencida(t) ? " dashboard-tag-alerta" : ""}">${escapeHtml(estadoLabels[t.estado] || "Por Hacer")}</span>
-    <strong>${escapeHtml(t.titulo) || "Sin título"}</strong>
-    <span class="dashboard-meta">${t.fechaLimite ? (tareaVencida(t) ? "Venció " : "Vence ") + escapeHtml(formatFechaCorta(t.fechaLimite)) : ""}</span>
-</li>`).join("");
-
-        el.innerHTML = `
-<p class="dashboard-highlight">${misTareas.length} tarea(s) asignada(s) a vos</p>
-<ul class="dashboard-list">${tareasHtml}</ul>
-<button class="btn secondary small" type="button" data-goto-section="tablero" style="margin-top:12px;">Ver tablero</button>`;
-    }catch(error){
-        console.error(error);
-        el.innerHTML = `<p class="dashboard-empty">No se pudo cargar.</p>`;
-    }
-}
-
-// Los mensajes de contacto ya no son lo más urgente del día a día (se
-// borran solos al mes), así que en Inicio quedan como un aviso chico en vez
-// de una lista completa como las tareas/eventos.
-async function loadDashboardMensajes(){
-    const el = document.getElementById("dash-mensajes");
-    if(!el) return;
-    try{
-        const mensajesSnap = await getDocs(collection(db, "mensajes"));
-        const noLeidos = mensajesSnap.docs.map(d => d.data()).filter(m => !m.leido);
-        el.innerHTML = noLeidos.length
-            ? `<p class="dashboard-mini">✉️ ${noLeidos.length} mensaje(s) de contacto sin leer. <button class="btn secondary small" type="button" data-goto-section="mensajes">Ver</button></p>`
-            : `<p class="dashboard-mini muted">✉️ No hay mensajes sin leer.</p>`;
-    }catch(error){
-        console.error(error);
-        el.innerHTML = `<p class="dashboard-mini muted">No se pudo cargar.</p>`;
-    }
-}
-
-async function loadDashboardProximos(){
-    const el = document.getElementById("dash-proximos");
-    if(!el) return;
-    try{
-        const snapshot = await getDocs(collection(db, "equipoActividad"));
-        const now = Date.now();
-        const proximos = snapshot.docs
-            .map(d => d.data())
-            .map(item => ({ item, date: parseActividadDate(item) }))
-            .filter(x => x.date && x.date.getTime() >= now)
-            .sort((a, b) => a.date - b.date)
-            .slice(0, 6);
-
-        if(!proximos.length){
-            el.innerHTML = `<p class="dashboard-empty">No hay eventos próximos cargados.</p>`;
-            return;
-        }
-
-        el.innerHTML = `<ul class="dashboard-list">
-            ${proximos.map(({ item, date }) => `
-            <li>
-                <span class="dashboard-tag">${escapeHtml(JUEGO_DASH_LABELS[item.juego] || item.juego) || "?"}</span>
-                <strong>${escapeHtml(item.titulo) || "Sin título"}</strong>
-                <span class="dashboard-meta">${escapeHtml(date.toLocaleDateString("es-CL", { day: "2-digit", month: "short" }))}${item.hora ? " · " + escapeHtml(item.hora) : ""}</span>
-            </li>`).join("")}
-        </ul>`;
-    }catch(error){
-        console.error(error);
-        el.innerHTML = `<p class="dashboard-empty">No se pudo cargar.</p>`;
-    }
-}
-
-async function loadDashboardRecientes(){
-    const el = document.getElementById("dash-recientes");
-    if(!el) return;
-    try{
-        const results = await Promise.all(DASHBOARD_FEED_COLLECTIONS.map(async (cfg) => {
-            try{
-                const snapshot = await getDocs(collection(db, cfg.collection));
-                return snapshot.docs.map(d => {
-                    const data = d.data();
-                    return { ...cfg, nombre: data[cfg.nameField] || "Sin nombre", createdAt: data.createdAt };
-                });
-            }catch(error){
-                return [];
-            }
-        }));
-
-        const items = results.flat()
-            .filter(item => item.createdAt && typeof item.createdAt.toMillis === "function")
-            .sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis())
-            .slice(0, 8);
-
-        if(!items.length){
-            el.innerHTML = `<p class="dashboard-empty">Todavía no hay cambios registrados.</p>`;
-            return;
-        }
-
-        el.innerHTML = `<ul class="dashboard-list">
-            ${items.map(item => `
-            <li>
-                <span class="dashboard-tag">${item.icon} ${escapeHtml(item.label)}</span>
-                <strong>${escapeHtml(item.nombre)}</strong>
-                <span class="dashboard-meta">${relativeTime(item.createdAt)}</span>
-            </li>`).join("")}
-        </ul>`;
-    }catch(error){
-        console.error(error);
-        el.innerHTML = `<p class="dashboard-empty">No se pudo cargar.</p>`;
-    }
-}
-
-async function renderDashboardSection(){
-    unsubscribeList = null;
-    sectionTitle.textContent = "Bienvenida";
-    sectionSubtitle.textContent = "Resumen general";
-
-    const displayName = currentProfile.displayName || currentProfile.email || currentUser.email;
-    const fechaLarga = new Date().toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-    const canSeePendientes = isStaff();
-
-    content.innerHTML = `
-<div class="section-head">
-    <div>
-        <h2>Hola, ${escapeHtml(displayName)} 👋</h2>
-        <p class="muted" style="text-transform:capitalize;">${escapeHtml(fechaLarga)}</p>
-    </div>
-</div>
-<div class="panel" style="padding:18px 20px;margin-bottom:18px;">
-    <h3 style="margin-bottom:12px;">¿Qué querés hacer hoy?</h3>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn" type="button" data-section="comunicados">📣 Enviar un aviso</button>
-        <button class="btn secondary" type="button" data-section="staff">🛡️ Actualizar el staff</button>
-        <button class="btn secondary" type="button" data-section="patrocinadores">🤝 Agregar un patrocinador</button>
-        <button class="btn secondary" type="button" data-section="proyectos">📁 Agregar un proyecto o evento</button>
-        <button class="btn secondary" type="button" data-section="overlay">🖥️ Cambiar la pantalla en vivo</button>
-        <button class="btn secondary" type="button" data-section="mensajes">✉️ Ver mensajes</button>
-    </div>
-</div>
-<div class="dashboard-grid">
-    ${canSeePendientes ? `
-    <div class="panel dashboard-card">
-        <h3>✅ Mis tareas del tablero</h3>
-        <div id="dash-tareas"><p class="loading">Cargando...</p></div>
-    </div>` : ""}
-    <div class="panel dashboard-card">
-        <h3>📅 Próximos eventos</h3>
-        <div id="dash-proximos"><p class="loading">Cargando...</p></div>
-    </div>
-    <div class="panel dashboard-card dashboard-card-wide">
-        <h3>🆕 Cambios recientes</h3>
-        <div id="dash-recientes"><p class="loading">Cargando...</p></div>
-    </div>
-    ${canSeePendientes ? `
-    <div class="panel dashboard-card dashboard-card-wide dashboard-card-mini">
-        <div id="dash-mensajes"><p class="loading">Cargando...</p></div>
-    </div>` : ""}
-</div>`;
-
-    if(canSeePendientes){
-        loadDashboardTareas();
-        loadDashboardMensajes();
-    }
-    loadDashboardProximos();
-    loadDashboardRecientes();
-}
 
 // Grupos rápidos de destinatarios para Comunicados (solo staff los ve, un
 // capitán tiene su propia versión reducida, ver initComunicadosCapitan).
@@ -2495,24 +2077,6 @@ function renderComunicadosSection(){
 </div>`;
         initComunicadosCapitan();
     }
-}
-
-// ======================= TABLERO (ideas + tareas) =======================
-
-const IDEA_COLORS = ["#7b2cff", "#ff6a00", "#00c853", "#00b8d4", "#ffca28", "#ff3b5c"];
-
-const TAREA_ESTADOS = [
-    ["pendiente", "Por Hacer"],
-    ["en_progreso", "En Progreso"],
-    ["revision", "En Revisión"],
-    ["hecho", "Hecho"]
-];
-
-async function fetchStaffAccounts(){
-    const snapshot = await getDocs(collection(db, "users"));
-    return snapshot.docs
-        .map(d => ({ uid: d.id, ...d.data() }))
-        .filter(u => u.active !== false && profileRoles(u).some(r => ["admin", "editor"].includes(r)));
 }
 
 // Historial de transmisiones (streamers/{id}/transmisiones) lo alimenta el
@@ -2764,782 +2328,6 @@ function renderMetricasDetalle(item, rango){
 </div>`;
     detalle.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
-
-function renderTableroSection(tableroTab){
-    if(unsubscribeList) unsubscribeList();
-    unsubscribeList = null;
-    sectionTitle.textContent = "Tablero";
-    sectionSubtitle.textContent = "Ideas y tareas del equipo de staff";
-    const tab = tableroTab || "ideas";
-
-    content.innerHTML = `
-<div class="section-head">
-    <div>
-        <h2>Tablero de equipo</h2>
-        <p class="muted">Dejá ideas para el equipo y asigná tareas, como Mural y Trello en un solo lugar.</p>
-    </div>
-</div>
-<div class="tablero-tabs">
-    <button type="button" class="btn ${tab === "ideas" ? "" : "secondary"} small" data-tablero-tab="ideas">💡 Ideas</button>
-    <button type="button" class="btn ${tab === "tareas" ? "" : "secondary"} small" data-tablero-tab="tareas">✅ Tareas</button>
-</div>
-<div id="tablero-panel"></div>`;
-
-    const panel = document.getElementById("tablero-panel");
-    if(tab === "tareas") renderTareasBoard(panel);
-    else renderIdeasBoard(panel);
-}
-
-const PIZARRA_W = 2400;
-const PIZARRA_H = 1500;
-const PIZARRA_NOTA_MIN_W = 140, PIZARRA_NOTA_MIN_H = 80;
-const PIZARRA_AREA_MIN = 60;
-const PIZARRA_IMG_MIN = 60;
-
-// Coloca el cursor al final de un elemento contenteditable (para que al
-// entrar a editar una nota/área no te tape el texto ya escrito).
-function placeCaretAtEnd(el){
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    range.collapse(false);
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-}
-
-function renderIdeasBoard(container){
-    container.innerHTML = `
-<div class="pizarra-toolbar">
-    <div class="pizarra-tools">
-        <button type="button" class="pizarra-tool active" data-pizarra-tool="mover">🖐️ Mover</button>
-        <button type="button" class="pizarra-tool" data-pizarra-tool="nota">🗒️ Nota</button>
-        <button type="button" class="pizarra-tool" data-pizarra-tool="area">⬛ Área</button>
-        <button type="button" class="pizarra-tool" data-pizarra-tool="lapiz">✏️ Dibujar</button>
-    </div>
-    <div class="ideas-color-picker" id="idea-color-picker">
-        ${IDEA_COLORS.map((c, i) => `<button type="button" class="idea-color-dot${i === 0 ? " active" : ""}" style="background:${c}" data-color="${c}"></button>`).join("")}
-    </div>
-    <span class="pizarra-hint">"Nota" + tocar la pizarra agrega un posit. "Área" + arrastrar delimita una zona de trabajo. "Dibujar" traza a mano libre. Doble clic (o ✎) para editar texto.</span>
-</div>
-<div class="pizarra-wrap">
-    <div id="pizarra-canvas" class="pizarra-canvas"><svg class="pizarra-svg"></svg></div>
-</div>`;
-
-    const canvas = document.getElementById("pizarra-canvas");
-    let tool = "mover";
-    let color = IDEA_COLORS[0];
-    let latestDocs = [];
-    let busy = false; // true mientras se arrastra/dibuja/edita texto: pausa el re-render por snapshot
-    let pendingEditNotaId = null;
-    let pendingEditAreaId = null;
-
-    container.querySelectorAll("[data-pizarra-tool]").forEach(btn => {
-        btn.addEventListener("click", () => {
-            tool = btn.dataset.pizarraTool;
-            container.querySelectorAll("[data-pizarra-tool]").forEach(b => b.classList.toggle("active", b === btn));
-            canvas.classList.remove("tool-nota", "tool-area", "tool-lapiz");
-            if(tool !== "mover") canvas.classList.add("tool-" + tool);
-        });
-    });
-
-    container.querySelectorAll(".idea-color-dot").forEach(dotEl => {
-        dotEl.addEventListener("click", () => {
-            container.querySelectorAll(".idea-color-dot").forEach(d => d.classList.remove("active"));
-            dotEl.classList.add("active");
-            color = dotEl.dataset.color;
-        });
-    });
-
-    function canvasPoint(event){
-        const rect = canvas.getBoundingClientRect();
-        return {
-            x: Math.max(0, Math.min(PIZARRA_W, event.clientX - rect.left)),
-            y: Math.max(0, Math.min(PIZARRA_H, event.clientY - rect.top))
-        };
-    }
-
-    function autorInfo(){
-        return {
-            autorNombre: currentProfile.displayName || currentProfile.email || currentUser.email,
-            autorUid: currentUser.uid
-        };
-    }
-
-    function enterNotaEditMode(textEl){
-        busy = true;
-        const id = textEl.dataset.notaText;
-        textEl.setAttribute("contenteditable", "true");
-        textEl.focus();
-        placeCaretAtEnd(textEl);
-        textEl.addEventListener("blur", function onBlur(){
-            textEl.removeEventListener("blur", onBlur);
-            const nuevoTexto = textEl.innerText.trim();
-            busy = false;
-            const localDoc = latestDocs.find(d => d.id === id);
-            if(localDoc) localDoc.texto = nuevoTexto;
-            updateDoc(doc(db, "ideas", id), { texto: nuevoTexto }).catch(err => console.error(err));
-            renderCanvas(latestDocs);
-        });
-    }
-
-    function enterAreaTitleEditMode(titleEl){
-        busy = true;
-        const id = titleEl.dataset.areaTitle;
-        titleEl.setAttribute("contenteditable", "true");
-        titleEl.focus();
-        placeCaretAtEnd(titleEl);
-        titleEl.addEventListener("keydown", function onKeydown(e){
-            if(e.key === "Enter"){ e.preventDefault(); titleEl.blur(); }
-        });
-        titleEl.addEventListener("blur", function onBlur(){
-            titleEl.removeEventListener("blur", onBlur);
-            const nuevoTitulo = titleEl.innerText.trim() || "Área de trabajo";
-            busy = false;
-            const localDoc = latestDocs.find(d => d.id === id);
-            if(localDoc) localDoc.titulo = nuevoTitulo;
-            updateDoc(doc(db, "ideas", id), { titulo: nuevoTitulo }).catch(err => console.error(err));
-            renderCanvas(latestDocs);
-        });
-    }
-
-    function renderCanvas(docs){
-        latestDocs = docs;
-        if(busy) return;
-
-        const notas = docs.filter(d => (d.tipo || "nota") === "nota");
-        const areas = docs.filter(d => d.tipo === "area");
-        const trazos = docs.filter(d => d.tipo === "trazo");
-        const imagenes = docs.filter(d => d.tipo === "imagen");
-
-        const strokesSvg = trazos.map(t => {
-            const pts = (t.puntos || []).map(p => `${p.x},${p.y}`).join(" ");
-            return `<polyline points="${pts}" fill="none" stroke="${t.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />`;
-        }).join("");
-
-        const areasHtml = areas.map(area => `
-<div class="pizarra-area" data-pizarra-area="${area.id}" style="left:${area.x}px;top:${area.y}px;width:${area.width}px;height:${area.height}px;border-color:${area.color};">
-    <div class="pizarra-area-title" data-area-title="${area.id}" contenteditable="false">${escapeHtml(area.titulo || "Área de trabajo")}</div>
-    <div class="pizarra-area-actions">
-        <button type="button" class="pizarra-area-edit" data-area-edit="${area.id}" title="Editar título">✎</button>
-        <button type="button" class="pizarra-area-del" data-area-delete="${area.id}" title="Eliminar área">✕</button>
-    </div>
-    <div class="pizarra-resize-handle" data-resize="area" data-resize-id="${area.id}" title="Cambiar tamaño"></div>
-</div>`).join("");
-
-        const notasHtml = notas.map(nota => `
-<div class="pizarra-nota" data-pizarra-nota="${nota.id}" style="left:${nota.x}px;top:${nota.y}px;width:${nota.width || 180}px;min-height:${nota.height || 110}px;border-color:${nota.color}77;background:${nota.color}1f;">
-    <div class="pizarra-nota-actions">
-        <button type="button" class="pizarra-nota-edit" data-nota-edit="${nota.id}" title="Editar">✎</button>
-        <button type="button" class="pizarra-nota-del" data-nota-delete="${nota.id}" title="Eliminar">✕</button>
-    </div>
-    <div class="pizarra-nota-text" data-nota-text="${nota.id}" contenteditable="false">${escapeHtml(nota.texto || "")}</div>
-    <span class="pizarra-nota-author">${escapeHtml(nota.autorNombre || "Alguien")}</span>
-    <div class="pizarra-resize-handle" data-resize="nota" data-resize-id="${nota.id}" title="Cambiar tamaño"></div>
-</div>`).join("");
-
-        const imagenesHtml = imagenes.map(img => `
-<div class="pizarra-imagen" data-pizarra-imagen="${img.id}" style="left:${img.x}px;top:${img.y}px;width:${img.width}px;height:${img.height}px;">
-    <img src="${img.url}" alt="Imagen del tablero" draggable="false">
-    <div class="pizarra-imagen-actions">
-        <button type="button" class="pizarra-imagen-del" data-imagen-delete="${img.id}" title="Eliminar imagen">✕</button>
-    </div>
-    <div class="pizarra-resize-handle" data-resize="imagen" data-resize-id="${img.id}" title="Cambiar tamaño"></div>
-</div>`).join("");
-
-        const strokeDelHtml = trazos.map(t => {
-            const first = (t.puntos || [])[0] || { x: 0, y: 0 };
-            return `<button type="button" class="pizarra-stroke-del" data-stroke-delete="${t.id}" style="left:${Math.max(0, first.x - 9)}px;top:${Math.max(0, first.y - 9)}px;" title="Eliminar trazo">✕</button>`;
-        }).join("");
-
-        canvas.innerHTML = `<svg class="pizarra-svg">${strokesSvg}</svg>${areasHtml}${imagenesHtml}${notasHtml}${strokeDelHtml}`;
-
-        if(pendingEditNotaId){
-            const id = pendingEditNotaId; pendingEditNotaId = null;
-            const el = canvas.querySelector(`[data-nota-text="${id}"]`);
-            if(el) enterNotaEditMode(el);
-        }
-        if(pendingEditAreaId){
-            const id = pendingEditAreaId; pendingEditAreaId = null;
-            const el = canvas.querySelector(`[data-area-title="${id}"]`);
-            if(el) enterAreaTitleEditMode(el);
-        }
-    }
-
-    async function crearNota(pt){
-        try{
-            const ref = await addDoc(collection(db, "ideas"), {
-                tipo: "nota",
-                x: Math.round(Math.max(0, Math.min(PIZARRA_W - 180, pt.x - 90))),
-                y: Math.round(Math.max(0, Math.min(PIZARRA_H - 110, pt.y - 55))),
-                width: 180,
-                height: 110,
-                texto: "",
-                color,
-                ...autorInfo(),
-                createdAt: serverTimestamp()
-            });
-            pendingEditNotaId = ref.id;
-        }catch(error){
-            console.error(error);
-            alert("No se pudo crear la nota.");
-        }
-    }
-
-    async function crearImagen(file, pt){
-        if(!file || !file.type || !file.type.startsWith("image/")) return;
-        busy = true;
-        try{
-            const url = await uploadImage(file, "ideas", "pizarra");
-            const dims = await new Promise((resolve) => {
-                const probe = new Image();
-                probe.onload = () => resolve({ w: probe.naturalWidth || 320, h: probe.naturalHeight || 200 });
-                probe.onerror = () => resolve({ w: 320, h: 200 });
-                probe.src = url;
-            });
-            const displayW = Math.min(360, dims.w);
-            const displayH = Math.round(displayW * (dims.h / dims.w));
-            await addDoc(collection(db, "ideas"), {
-                tipo: "imagen",
-                x: Math.round(Math.max(0, Math.min(PIZARRA_W - displayW, pt.x - displayW / 2))),
-                y: Math.round(Math.max(0, Math.min(PIZARRA_H - displayH, pt.y - displayH / 2))),
-                width: displayW,
-                height: displayH,
-                url,
-                ...autorInfo(),
-                createdAt: serverTimestamp()
-            });
-        }catch(error){
-            console.error(error);
-            alert("No se pudo pegar la imagen.");
-        }finally{
-            busy = false;
-        }
-    }
-
-    // Arrastre genérico (mover) para notas, áreas e imágenes: todas se
-    // posicionan igual (left/top absolutos dentro del canvas) y persisten
-    // x/y en el mismo documento de "ideas".
-    function startDragEl(event, el, id){
-        event.preventDefault();
-        const startLeft = parseFloat(el.style.left);
-        const startTop = parseFloat(el.style.top);
-        const startX = event.clientX, startY = event.clientY;
-        busy = true;
-        el.classList.add("dragging");
-        el.setPointerCapture(event.pointerId);
-
-        function onMove(e){
-            const nx = Math.max(0, Math.min(PIZARRA_W - el.offsetWidth, startLeft + (e.clientX - startX)));
-            const ny = Math.max(0, Math.min(PIZARRA_H - el.offsetHeight, startTop + (e.clientY - startY)));
-            el.style.left = nx + "px";
-            el.style.top = ny + "px";
-        }
-        function onUp(){
-            el.removeEventListener("pointermove", onMove);
-            el.removeEventListener("pointerup", onUp);
-            el.classList.remove("dragging");
-            const finalX = parseFloat(el.style.left);
-            const finalY = parseFloat(el.style.top);
-            busy = false;
-            // Si no se movió, era un click (ej. el primero de un doble clic para
-            // editar): no re-renderizar ni escribir en Firestore por las dudas.
-            if(finalX === startLeft && finalY === startTop) return;
-            const localDoc = latestDocs.find(d => d.id === id);
-            if(localDoc){ localDoc.x = finalX; localDoc.y = finalY; }
-            updateDoc(doc(db, "ideas", id), { x: finalX, y: finalY }).catch(err => console.error(err));
-            renderCanvas(latestDocs);
-        }
-        el.addEventListener("pointermove", onMove);
-        el.addEventListener("pointerup", onUp);
-    }
-
-    // Redimensionado genérico (arrastrando la esquina inferior derecha) para
-    // notas, áreas e imágenes. Guarda width/height en el documento; en las
-    // notas se usa como min-height, así el texto todavía puede empujarla
-    // más alta si hace falta.
-    function startResizeEl(event, handleEl, tipo, id, minW, minH){
-        event.preventDefault();
-        event.stopPropagation();
-        const el = handleEl.closest("[data-pizarra-nota],[data-pizarra-area],[data-pizarra-imagen]");
-        if(!el) return;
-        const startW = el.offsetWidth, startH = el.offsetHeight;
-        const startX = event.clientX, startY = event.clientY;
-        const left = parseFloat(el.style.left);
-        const top = parseFloat(el.style.top);
-        busy = true;
-        handleEl.setPointerCapture(event.pointerId);
-
-        function onMove(e){
-            const nw = Math.max(minW, Math.min(PIZARRA_W - left, startW + (e.clientX - startX)));
-            const nh = Math.max(minH, Math.min(PIZARRA_H - top, startH + (e.clientY - startY)));
-            el.style.width = nw + "px";
-            if(tipo === "nota") el.style.minHeight = nh + "px"; else el.style.height = nh + "px";
-        }
-        function onUp(){
-            handleEl.removeEventListener("pointermove", onMove);
-            handleEl.removeEventListener("pointerup", onUp);
-            const finalW = Math.round(el.offsetWidth);
-            const finalH = Math.round(el.offsetHeight);
-            busy = false;
-            const localDoc = latestDocs.find(d => d.id === id);
-            if(localDoc){ localDoc.width = finalW; localDoc.height = finalH; }
-            updateDoc(doc(db, "ideas", id), { width: finalW, height: finalH }).catch(err => console.error(err));
-            renderCanvas(latestDocs);
-        }
-        handleEl.addEventListener("pointermove", onMove);
-        handleEl.addEventListener("pointerup", onUp);
-    }
-
-    function startDrawArea(event, startPt){
-        busy = true;
-        const previewEl = document.createElement("div");
-        previewEl.className = "pizarra-area";
-        previewEl.style.left = startPt.x + "px";
-        previewEl.style.top = startPt.y + "px";
-        previewEl.style.width = "0px";
-        previewEl.style.height = "0px";
-        previewEl.style.borderColor = color;
-        canvas.appendChild(previewEl);
-        canvas.setPointerCapture(event.pointerId);
-
-        function onMove(e){
-            const pt = canvasPoint(e);
-            previewEl.style.left = Math.min(pt.x, startPt.x) + "px";
-            previewEl.style.top = Math.min(pt.y, startPt.y) + "px";
-            previewEl.style.width = Math.abs(pt.x - startPt.x) + "px";
-            previewEl.style.height = Math.abs(pt.y - startPt.y) + "px";
-        }
-        async function onUp(){
-            canvas.removeEventListener("pointermove", onMove);
-            canvas.removeEventListener("pointerup", onUp);
-            const x = parseFloat(previewEl.style.left);
-            const y = parseFloat(previewEl.style.top);
-            const w = parseFloat(previewEl.style.width);
-            const h = parseFloat(previewEl.style.height);
-            previewEl.remove();
-            if(w < 30 || h < 30){ busy = false; renderCanvas(latestDocs); return; }
-            try{
-                const ref = await addDoc(collection(db, "ideas"), {
-                    tipo: "area", x: Math.round(x), y: Math.round(y), width: Math.round(w), height: Math.round(h),
-                    titulo: "Área de trabajo", color, ...autorInfo(), createdAt: serverTimestamp()
-                });
-                pendingEditAreaId = ref.id;
-            }catch(error){
-                console.error(error);
-                alert("No se pudo crear el área.");
-            }
-            busy = false;
-            renderCanvas(latestDocs);
-        }
-        canvas.addEventListener("pointermove", onMove);
-        canvas.addEventListener("pointerup", onUp);
-    }
-
-    function startDrawTrazo(event, startPt){
-        busy = true;
-        const points = [startPt];
-        const svgNs = "http://www.w3.org/2000/svg";
-        const previewLine = document.createElementNS(svgNs, "polyline");
-        previewLine.setAttribute("fill", "none");
-        previewLine.setAttribute("stroke", color);
-        previewLine.setAttribute("stroke-width", "3");
-        previewLine.setAttribute("stroke-linecap", "round");
-        previewLine.setAttribute("stroke-linejoin", "round");
-        previewLine.setAttribute("points", `${startPt.x},${startPt.y}`);
-        canvas.querySelector(".pizarra-svg").appendChild(previewLine);
-        canvas.setPointerCapture(event.pointerId);
-
-        function onMove(e){
-            const pt = canvasPoint(e);
-            const last = points[points.length - 1];
-            if(Math.hypot(pt.x - last.x, pt.y - last.y) < 3) return;
-            points.push(pt);
-            previewLine.setAttribute("points", points.map(p => `${p.x},${p.y}`).join(" "));
-        }
-        async function onUp(){
-            canvas.removeEventListener("pointermove", onMove);
-            canvas.removeEventListener("pointerup", onUp);
-            previewLine.remove();
-            if(points.length < 2){ busy = false; renderCanvas(latestDocs); return; }
-            try{
-                await addDoc(collection(db, "ideas"), {
-                    tipo: "trazo", puntos: points, color, ...autorInfo(), createdAt: serverTimestamp()
-                });
-            }catch(error){
-                console.error(error);
-                alert("No se pudo guardar el trazo.");
-            }
-            busy = false;
-            renderCanvas(latestDocs);
-        }
-        canvas.addEventListener("pointermove", onMove);
-        canvas.addEventListener("pointerup", onUp);
-    }
-
-    // Detección propia de doble clic/doble tap (en vez de "dblclick" nativo):
-    // el preventDefault() del arrastre suprime los eventos de click/dblclick
-    // sintéticos del navegador, y esto además funciona igual de bien con touch.
-    let lastTap = { id: null, time: 0 };
-    function isDoubleTap(id){
-        const now = Date.now();
-        const isDouble = lastTap.id === id && (now - lastTap.time) < 400;
-        lastTap = isDouble ? { id: null, time: 0 } : { id, time: now };
-        return isDouble;
-    }
-
-    canvas.addEventListener("pointerdown", (event) => {
-        const resizeHandle = event.target.closest("[data-resize]");
-        if(resizeHandle){
-            const tipo = resizeHandle.dataset.resize;
-            const id = resizeHandle.dataset.resizeId;
-            const minW = tipo === "nota" ? PIZARRA_NOTA_MIN_W : (tipo === "area" ? PIZARRA_AREA_MIN : PIZARRA_IMG_MIN);
-            const minH = tipo === "nota" ? PIZARRA_NOTA_MIN_H : (tipo === "area" ? PIZARRA_AREA_MIN : PIZARRA_IMG_MIN);
-            startResizeEl(event, resizeHandle, tipo, id, minW, minH);
-            return;
-        }
-        if(event.target.closest("[data-nota-delete],[data-area-delete],[data-imagen-delete],[data-stroke-delete],[data-nota-edit],[data-area-edit]")) return;
-        if(event.target.closest("[contenteditable='true']")) return;
-
-        const notaEl = event.target.closest("[data-pizarra-nota]");
-        const areaEl = event.target.closest("[data-pizarra-area]");
-        const imagenEl = event.target.closest("[data-pizarra-imagen]");
-
-        if(tool === "mover"){
-            if(notaEl){
-                if(isDoubleTap(notaEl.dataset.pizarraNota)){
-                    const textEl = notaEl.querySelector("[data-nota-text]");
-                    if(textEl) enterNotaEditMode(textEl);
-                    return;
-                }
-                startDragEl(event, notaEl, notaEl.dataset.pizarraNota);
-            }else if(areaEl){
-                if(isDoubleTap(areaEl.dataset.pizarraArea)){
-                    const titleEl = areaEl.querySelector("[data-area-title]");
-                    if(titleEl) enterAreaTitleEditMode(titleEl);
-                    return;
-                }
-                startDragEl(event, areaEl, areaEl.dataset.pizarraArea);
-            }else if(imagenEl){
-                startDragEl(event, imagenEl, imagenEl.dataset.pizarraImagen);
-            }
-            return;
-        }
-        if(notaEl || areaEl || imagenEl) return;
-
-        const pt = canvasPoint(event);
-        if(tool === "nota") crearNota(pt);
-        else if(tool === "area") startDrawArea(event, pt);
-        else if(tool === "lapiz") startDrawTrazo(event, pt);
-    });
-
-    canvas.addEventListener("click", async (event) => {
-        const notaEditBtn = event.target.closest("[data-nota-edit]");
-        if(notaEditBtn){
-            const el = canvas.querySelector(`[data-nota-text="${notaEditBtn.dataset.notaEdit}"]`);
-            if(el) enterNotaEditMode(el);
-            return;
-        }
-        const areaEditBtn = event.target.closest("[data-area-edit]");
-        if(areaEditBtn){
-            const el = canvas.querySelector(`[data-area-title="${areaEditBtn.dataset.areaEdit}"]`);
-            if(el) enterAreaTitleEditMode(el);
-            return;
-        }
-        const notaDel = event.target.closest("[data-nota-delete]");
-        if(notaDel){
-            if(confirm("¿Eliminar esta nota?")) await deleteDoc(doc(db, "ideas", notaDel.dataset.notaDelete)).catch(err => console.error(err));
-            return;
-        }
-        const areaDel = event.target.closest("[data-area-delete]");
-        if(areaDel){
-            if(confirm("¿Eliminar esta área? (las notas de adentro no se borran)")) await deleteDoc(doc(db, "ideas", areaDel.dataset.areaDelete)).catch(err => console.error(err));
-            return;
-        }
-        const imagenDel = event.target.closest("[data-imagen-delete]");
-        if(imagenDel){
-            if(confirm("¿Eliminar esta imagen?")) await deleteDoc(doc(db, "ideas", imagenDel.dataset.imagenDelete)).catch(err => console.error(err));
-            return;
-        }
-        const strokeDel = event.target.closest("[data-stroke-delete]");
-        if(strokeDel) await deleteDoc(doc(db, "ideas", strokeDel.dataset.strokeDelete)).catch(err => console.error(err));
-    });
-
-    // Pegar una imagen (Ctrl+V) la agrega al tablero. Se ignora mientras se
-    // está editando texto de una nota/área (para no interferir con pegar
-    // texto ahí) o mientras hay un drag/resize en curso.
-    function onPasteImage(event){
-        if(busy) return;
-        if(document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute("contenteditable") === "true") return;
-        const items = (event.clipboardData || window.clipboardData)?.items;
-        if(!items) return;
-        const imageItem = Array.from(items).find(it => it.type && it.type.startsWith("image/"));
-        if(!imageItem) return;
-        event.preventDefault();
-        const file = imageItem.getAsFile();
-        if(!file) return;
-        const wrap = canvas.closest(".pizarra-wrap");
-        const pt = {
-            x: (wrap ? wrap.scrollLeft : 0) + (wrap ? wrap.clientWidth : canvas.clientWidth) / 2,
-            y: (wrap ? wrap.scrollTop : 0) + (wrap ? wrap.clientHeight : canvas.clientHeight) / 2
-        };
-        crearImagen(file, pt);
-    }
-    document.addEventListener("paste", onPasteImage);
-
-    const unsubIdeas = onSnapshot(collection(db, "ideas"), (snapshot) => {
-        const docs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-        docs.forEach((item, i) => {
-            if(!item.tipo) item.tipo = "nota";
-            if(item.tipo === "nota" && (item.x === undefined || item.y === undefined)){
-                item.x = 40 + (i % 6) * 200;
-                item.y = 40 + Math.floor(i / 6) * 160;
-                updateDoc(doc(db, "ideas", item.id), { x: item.x, y: item.y }).catch(() => {});
-            }
-        });
-        renderCanvas(docs);
-    }, (error) => {
-        console.error(error);
-        canvas.innerHTML = `<p class="loading" style="padding:20px;">No se pudieron cargar las ideas.</p>`;
-    });
-    // unsubscribeList es un slot único global: al salir de la sección hay que
-    // cortar tanto el listener de Firestore como el de "paste" en document.
-    unsubscribeList = () => {
-        unsubIdeas();
-        document.removeEventListener("paste", onPasteImage);
-    };
-}
-
-function tareaResponsables(tarea){
-    return Array.isArray(tarea.responsables) ? tarea.responsables : [];
-}
-
-function tareaEsMia(tarea){
-    return tareaResponsables(tarea).some(r => r.uid === currentUser.uid);
-}
-
-// Formatea "2026-08-15" -> "15/08" sin depender de zona horaria (evita el
-// corrimiento de un día que da `new Date("2026-08-15")` en algunos navegadores).
-function formatFechaCorta(fechaIso){
-    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(fechaIso || "");
-    return match ? `${match[3]}/${match[2]}` : "";
-}
-
-function tareaVencida(tarea){
-    if(!tarea.fechaLimite || tarea.estado === "hecho") return false;
-    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(tarea.fechaLimite);
-    if(!match) return false;
-    const limite = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 23, 59);
-    return limite.getTime() < Date.now();
-}
-
-function renderTareaCard(tarea){
-    const responsables = tareaResponsables(tarea);
-    const nombres = responsables.length ? responsables.map(r => r.nombre).join(", ") : "Sin asignar";
-    return `
-<div class="tarea-card${tareaEsMia(tarea) ? " is-mine" : ""}" draggable="true" data-tarea-id="${tarea.id}">
-    <p class="tarea-titulo">${escapeHtml(tarea.titulo) || "Sin título"}</p>
-    ${tarea.descripcion ? `<p class="tarea-desc">${escapeHtml(tarea.descripcion)}</p>` : ""}
-    ${tarea.fechaLimite ? `<p class="tarea-fecha${tareaVencida(tarea) ? " is-vencida" : ""}">📅 ${escapeHtml(formatFechaCorta(tarea.fechaLimite))}</p>` : ""}
-    <div class="tarea-footer">
-        <span class="tarea-responsable" title="${escapeHtml(nombres)}">${escapeHtml(nombres)}</span>
-        <div class="tarea-actions">
-            <button type="button" data-tarea-edit="${tarea.id}" title="Editar">✎</button>
-            <button type="button" data-tarea-delete="${tarea.id}" title="Eliminar">✕</button>
-        </div>
-    </div>
-</div>`;
-}
-
-async function renderTareasBoard(container){
-    container.innerHTML = `
-<div class="tareas-toolbar">
-    <button class="btn small" type="button" id="tarea-add-btn">+ Nueva tarea</button>
-    <label class="tareas-filter"><input autocomplete="off" type="checkbox" id="tarea-solo-mias"> Mostrar solo mis tareas</label>
-</div>
-<div id="tareas-board" class="tareas-board">
-    ${TAREA_ESTADOS.map(([value, label]) => `
-    <div class="tareas-column">
-        <h4>${label} <span class="tareas-column-count" id="tareas-count-${value}"></span></h4>
-        <div class="tareas-column-list" data-estado-list="${value}"></div>
-    </div>`).join("")}
-</div>`;
-
-    // Si esto falla (ej. permisos), no debe tumbar el resto del tablero: las
-    // tarjetas de tareas tienen que verse igual, solo quedaría vacío el
-    // selector de "Responsables" al crear/editar una tarea.
-    let staffAccounts = [];
-    try{
-        staffAccounts = await fetchStaffAccounts();
-    }catch(error){
-        console.error("No se pudo cargar la lista de staff:", error);
-    }
-    // Si mientras se esperaba el fetch de arriba el usuario ya cambió de
-    // pestaña/sección, este panel ya no existe: no seguir tocando el DOM.
-    const addBtn = document.getElementById("tarea-add-btn");
-    if(!addBtn) return;
-    addBtn.addEventListener("click", () => openTareaModal(null, staffAccounts));
-
-    const soloMiasCheckbox = document.getElementById("tarea-solo-mias");
-    let allTareas = [];
-
-    function renderColumns(){
-        const soloMias = soloMiasCheckbox.checked;
-        const filtered = soloMias ? allTareas.filter(tareaEsMia) : allTareas;
-        TAREA_ESTADOS.forEach(([value]) => {
-            const listEl = document.querySelector(`[data-estado-list="${value}"]`);
-            const items = filtered.filter(t => (t.estado || "pendiente") === value);
-            document.getElementById(`tareas-count-${value}`).textContent = items.length ? `(${items.length})` : "";
-            listEl.innerHTML = items.length ? items.map(renderTareaCard).join("") : `<p class="tareas-empty">Sin tareas.</p>`;
-        });
-    }
-
-    soloMiasCheckbox.addEventListener("change", renderColumns);
-
-    unsubscribeList = onSnapshot(collection(db, "tareas"), (snapshot) => {
-        allTareas = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderColumns();
-    }, (error) => {
-        console.error(error);
-        TAREA_ESTADOS.forEach(([value]) => {
-            document.querySelector(`[data-estado-list="${value}"]`).innerHTML = `<p class="tareas-empty">No se pudieron cargar las tareas.</p>`;
-        });
-    });
-
-    const board = document.getElementById("tareas-board");
-
-    board.addEventListener("dragstart", (event) => {
-        const card = event.target.closest("[data-tarea-id]");
-        if(card) event.dataTransfer.setData("text/plain", card.dataset.tareaId);
-    });
-
-    board.querySelectorAll("[data-estado-list]").forEach(listEl => {
-        listEl.addEventListener("dragover", (event) => event.preventDefault());
-        listEl.addEventListener("drop", async (event) => {
-            event.preventDefault();
-            const id = event.dataTransfer.getData("text/plain");
-            const nuevoEstado = listEl.dataset.estadoList;
-            if(!id) return;
-            try{
-                await updateDoc(doc(db, "tareas", id), { estado: nuevoEstado, updatedAt: serverTimestamp() });
-            }catch(error){
-                console.error(error);
-                alert("No se pudo mover la tarea.");
-            }
-        });
-    });
-
-    board.addEventListener("click", (event) => {
-        const editBtn = event.target.closest("[data-tarea-edit]");
-        if(editBtn){
-            const tarea = allTareas.find(t => t.id === editBtn.dataset.tareaEdit);
-            if(tarea) openTareaModal(tarea, staffAccounts);
-            return;
-        }
-        const delBtn = event.target.closest("[data-tarea-delete]");
-        if(delBtn && confirm("¿Eliminar esta tarea?")){
-            deleteDoc(doc(db, "tareas", delBtn.dataset.tareaDelete)).catch(error => {
-                console.error(error);
-                alert("No se pudo eliminar la tarea.");
-            });
-        }
-    });
-}
-
-let editingTareaId = null;
-
-function openTareaModal(tarea, staffAccounts){
-    editingTareaId = tarea ? tarea.id : null;
-    document.getElementById("tarea-modal-title").textContent = tarea ? "Editar tarea" : "Nueva tarea";
-    tareaError.textContent = "";
-    tareaForm.reset();
-    tareaForm.titulo.value = tarea?.titulo || "";
-    tareaForm.descripcion.value = tarea?.descripcion || "";
-    document.getElementById("tarea-fecha-input").value = tarea?.fechaLimite || "";
-
-    const selectedUids = new Set(tareaResponsables(tarea || {}).map(r => r.uid));
-    const listEl = document.getElementById("tarea-responsables-list");
-    listEl.innerHTML = `
-<label class="tarea-todos"><input autocomplete="off" type="checkbox" id="tarea-responsable-todos"> Todos</label>
-${staffAccounts.map(u => `
-<label><input type="checkbox" data-responsable-uid="${u.uid}" data-responsable-nombre="${escapeHtml(u.displayName || u.email)}" ${selectedUids.has(u.uid) ? "checked" : ""}> ${escapeHtml(u.displayName || u.email)}</label>`).join("")}`;
-
-    const todosCheckbox = document.getElementById("tarea-responsable-todos");
-    const personCheckboxes = () => Array.from(listEl.querySelectorAll("[data-responsable-uid]"));
-    todosCheckbox.checked = staffAccounts.length > 0 && staffAccounts.every(u => selectedUids.has(u.uid));
-    todosCheckbox.addEventListener("change", () => {
-        personCheckboxes().forEach(cb => { cb.checked = todosCheckbox.checked; });
-    });
-    personCheckboxes().forEach(cb => {
-        cb.addEventListener("change", () => {
-            todosCheckbox.checked = personCheckboxes().every(c => c.checked);
-        });
-    });
-
-    const estadoSelect = document.getElementById("tarea-estado-select");
-    estadoSelect.innerHTML = TAREA_ESTADOS.map(([value, label]) => `<option value="${value}" ${(tarea?.estado || "pendiente") === value ? "selected" : ""}>${label}</option>`).join("");
-
-    document.getElementById("tarea-delete-btn").classList.toggle("hidden", !tarea);
-    tareaModal.classList.remove("hidden");
-}
-
-function closeTareaModal(){
-    tareaModal.classList.add("hidden");
-    tareaForm.reset();
-    editingTareaId = null;
-}
-
-document.getElementById("close-tarea-modal").addEventListener("click", closeTareaModal);
-document.getElementById("cancel-tarea-modal").addEventListener("click", closeTareaModal);
-
-document.getElementById("tarea-delete-btn").addEventListener("click", async () => {
-    if(!editingTareaId) return;
-    if(!confirm("¿Eliminar esta tarea?")) return;
-    try{
-        await deleteDoc(doc(db, "tareas", editingTareaId));
-        closeTareaModal();
-    }catch(error){
-        console.error(error);
-        alert("No se pudo eliminar la tarea.");
-    }
-});
-
-tareaForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    tareaError.textContent = "";
-
-    const formData = new FormData(tareaForm);
-    const titulo = String(formData.get("titulo") || "").trim();
-    if(!titulo){
-        tareaError.textContent = "Escribe un título.";
-        return;
-    }
-
-    const responsables = Array.from(document.querySelectorAll("#tarea-responsables-list [data-responsable-uid]:checked"))
-        .map(cb => ({ uid: cb.dataset.responsableUid, nombre: cb.dataset.responsableNombre }));
-
-    const payload = {
-        titulo,
-        descripcion: String(formData.get("descripcion") || "").trim(),
-        estado: String(formData.get("estado") || "pendiente"),
-        fechaLimite: String(formData.get("fechaLimite") || ""),
-        responsables,
-        updatedAt: serverTimestamp()
-    };
-
-    try{
-        if(editingTareaId){
-            await updateDoc(doc(db, "tareas", editingTareaId), payload);
-        }else{
-            payload.createdAt = serverTimestamp();
-            payload.creadorUid = currentUser.uid;
-            await addDoc(collection(db, "tareas"), payload);
-        }
-        closeTareaModal();
-    }catch(error){
-        console.error(error);
-        tareaError.textContent = "No se pudo guardar la tarea.";
-    }
-});
 
 // ---------------------------------------------------------------------
 // Voranix Rivals: temporada de 2 Alianzas. Sección admin-only (gate se
@@ -6575,18 +5363,12 @@ content.addEventListener("click", async (event) => {
     const disableButton = event.target.closest("[data-disable]");
     const sendAccessButton = event.target.closest("[data-send-access]");
     const gotoSectionButton = event.target.closest("[data-goto-section]");
-    const tableroTabButton = event.target.closest("[data-tablero-tab]");
     const rivalsTabButton = event.target.closest("[data-rivals-tab]");
     const overlayTabButton = event.target.closest("[data-overlay-tab]");
 
     try{
         if(gotoSectionButton){
             selectSection(gotoSectionButton.dataset.gotoSection);
-            return;
-        }
-
-        if(tableroTabButton){
-            renderTableroSection(tableroTabButton.dataset.tableroTab);
             return;
         }
 
@@ -6697,7 +5479,7 @@ itemForm.addEventListener("submit", saveItem);
 
 
 onAuthStateChanged(auth, async (user) => {
-    // Firebase recuerda la sesion; si ya esta logueado se muestra el dashboard.
+    // Firebase recuerda la sesion; si ya esta logueado se muestra el panel.
     currentUser = user;
 
     if(!user){
