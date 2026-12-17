@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso | VORANIX</title>
+    <meta name="description" content="Acceso único a los portales de VORANIX según tu cuenta.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="/imagenes/logopng.png">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .acceso-wrap{ min-height:70vh; display:grid; place-items:center; padding:24px; }
+        .acceso-card{ width:min(640px,100%); }
+        .acceso-status{ min-height:24px; }
+        .acceso-lista{ display:grid; gap:14px; margin-top:18px; }
+        .acceso-item{ display:flex; align-items:center; gap:16px; padding:18px 20px; background:var(--card); border:1px solid var(--border-accent); border-radius:var(--r-lg); color:inherit; text-decoration:none; transition:transform .2s ease, box-shadow .2s ease; }
+        .acceso-item:hover{ transform:translateY(-2px); box-shadow:0 0 24px rgba(123,44,255,.35); }
+        .acceso-item i{ font-size:22px; color:var(--rosa); width:34px; text-align:center; }
+        .acceso-item strong{ display:block; font-size:17px; }
+        .acceso-item span{ color:var(--gris); font-size:14px; }
+        .acceso-item .fa-chevron-right{ margin-left:auto; color:var(--gris); font-size:14px; }
+        .acceso-salir{ margin-top:18px; }
+        .hidden{ display:none !important; }
+    </style>
+</head>
+<body>
+<div id="page-loader" class="page-loader">
+    <div class="page-loader-mark">
+        <div class="page-loader-ring"></div>
+        <img class="page-loader-logo" src="/imagenes/logopng.png" alt="VORANIX">
+    </div>
+</div>
+<script src="/assets/js/page-loader.js"></script>
+
+<header class="header header-sub">
+    <div id="site-menu"></div>
+</header>
+
+<main class="acceso-wrap">
+    <div class="acceso-card">
+
+        <!-- Login único -->
+        <section id="acceso-login" class="hidden">
+            <form id="login-form" class="login-card">
+                <h1>Acceso VORANIX</h1>
+                <p class="muted">Ingresa una vez. Desde aquí entras a los portales que correspondan a tu cuenta.</p>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="password">Contraseña</label>
+                    <input id="password" type="password" autocomplete="current-password" required>
+                </div>
+                <button class="btn" type="submit" style="width:100%;">Ingresar</button>
+                <div id="login-error" class="error acceso-status"></div>
+            </form>
+        </section>
+
+        <!-- Selector de portales -->
+        <section id="acceso-portales" class="hidden">
+            <h1>Tus portales</h1>
+            <p class="muted">Elige a dónde quieres ir. Ya estás dentro, no necesitas volver a ingresar.</p>
+            <div id="acceso-aviso" class="error acceso-status"></div>
+            <div id="acceso-lista" class="acceso-lista"></div>
+            <button class="btn secondary small acceso-salir" type="button" id="acceso-logout">Cerrar sesión</button>
+        </section>
+
+        <!-- Cargando -->
+        <section id="acceso-cargando" class="muted">Verificando tu cuenta…</section>
+    </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script type="module">
+    import {
+        getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getDoc, doc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { auth, db, escapeHtml } from "/assets/js/firebase-config.js";
+    import { PORTALES, portalesPermitidos, puedeEntrar } from "/assets/js/portales.js";
+
+    const params = new URLSearchParams(location.search);
+    const irA = params.get("ir");
+    const motivo = params.get("motivo");
+
+    const $ = (id) => document.getElementById(id);
+    const secciones = {
+        login: $("acceso-login"),
+        portales: $("acceso-portales"),
+        cargando: $("acceso-cargando")
+    };
+
+    function mostrar(nombre){
+        Object.entries(secciones).forEach(([clave, el]) => el.classList.toggle("hidden", clave !== nombre));
+    }
+
+    $("login-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        $("login-error").textContent = "";
+        try{
+            await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+        }catch(error){
+            console.error(error);
+            $("login-error").textContent = "Email o contraseña incorrectos.";
+        }
+    });
+
+    $("acceso-logout").addEventListener("click", () => signOut(auth));
+
+    async function cargarPerfil(user){
+        const snapshot = await getDoc(doc(db, "users", user.uid));
+        return snapshot.exists() ? snapshot.data() : null;
+    }
+
+    function renderPortales(lista, aviso){
+        $("acceso-aviso").textContent = aviso || "";
+        const html = lista.map(p => `
+            <a class="acceso-item" href="${escapeHtml(p.url)}">
+                <i class="${escapeHtml(p.icono)}"></i>
+                <div><strong>${escapeHtml(p.titulo)}</strong><span>${escapeHtml(p.descripcion)}</span></div>
+                <i class="fas fa-chevron-right"></i>
+            </a>`).join("");
+        $("acceso-lista").innerHTML = html || `<p class="muted">Tu cuenta no tiene acceso a ningún portal. Si crees que es un error, escribe a VORANIX.</p>`;
+        mostrar("portales");
+    }
+
+    const avisoMotivo = motivo === "sin-acceso"
+        ? "Tu cuenta no tiene acceso a ese portal. Estos son los que sí puedes usar."
+        : "";
+
+    onAuthStateChanged(auth, async (user) => {
+        if(!user){
+            $("login-error").textContent = "";
+            mostrar("login");
+            return;
+        }
+
+        mostrar("cargando");
+        try{
+            const perfil = await cargarPerfil(user);
+            const permitidos = portalesPermitidos(perfil);
+
+            // Llegó desde un portal con enlace directo: entra si su cuenta puede.
+            if(irA && puedeEntrar(perfil, irA)){
+                location.replace(PORTALES[irA].url);
+                return;
+            }
+
+            renderPortales(permitidos, irA && !puedeEntrar(perfil, irA) ? "Tu cuenta no tiene acceso a ese portal. Estos son los que sí puedes usar." : avisoMotivo);
+        }catch(error){
+            console.error(error);
+            $("acceso-aviso").textContent = "No se pudo verificar tu cuenta. Intenta de nuevo.";
+            mostrar("portales");
+        }
+    });
+</script>
+<script src="/assets/js/layout.js"></script>
+<script src="/assets/js/nav.js"></script>
+</body>
+</html>

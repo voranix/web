@@ -386,6 +386,7 @@
     import { httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
     import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
     import { auth, db, storage, escapeHtml, functionsInstance } from "/assets/js/firebase-config.js";
+    import { puedeEntrar, irAPortales } from "/assets/js/portales.js";
     import { initNotificationBell } from "/assets/js/notificaciones.js";
     import { initParticles } from "/assets/js/particles.js";
 
@@ -470,8 +471,7 @@
     }
 
     function hasPortalAccess(profile){
-        return profile && profile.active !== false &&
-            profileRoles(profile).some(role => ["admin", "editor", "influencer"].includes(role));
+        return puedeEntrar(profile, "influencers");
     }
 
     async function loadProfile(user){
@@ -982,15 +982,14 @@
     onAuthStateChanged(auth, async (user) => {
         if(!user){
             stopListeners();
-            showLogin();
+            irAPortales("influencers");
             return;
         }
 
         try{
             const profile = await loadProfile(user);
             if(!hasPortalAccess(profile)){
-                loginError.textContent = "Tu cuenta no tiene acceso al Portal Influencers.";
-                await signOut(auth);
+                irAPortales("influencers", "sin-acceso");
                 return;
             }
             showShell(user, profile);

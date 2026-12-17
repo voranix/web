@@ -218,6 +218,7 @@
         getDocs
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import { auth, db, escapeHtml } from "/assets/js/firebase-config.js";
+    import { puedeEntrar, irAPortales } from "/assets/js/portales.js";
     import { renderActividadList, getProximoEvento, formatRango, TIPO_LABELS } from "/assets/js/roster-activity.js";
     import { initNotificationBell } from "/assets/js/notificaciones.js";
     import { initParticles } from "/assets/js/particles.js";
@@ -357,8 +358,7 @@
     }
 
     function hasPortalAccess(profile){
-        return profile && profile.active !== false &&
-            profileRoles(profile).some(role => ["admin", "editor", "capitan", "segundocapitan", "jugador"].includes(role));
+        return puedeEntrar(profile, "roster");
     }
 
     async function loadProfile(user){
@@ -558,15 +558,14 @@
     onAuthStateChanged(auth, async (user) => {
         if(!user){
             stopListeners();
-            showLogin();
+            irAPortales("roster");
             return;
         }
 
         try{
             const profile = await loadProfile(user);
             if(!hasPortalAccess(profile)){
-                loginError.textContent = "Tu cuenta no tiene acceso al Portal Roster.";
-                await signOut(auth);
+                irAPortales("roster", "sin-acceso");
                 return;
             }
             showShell(user, profile);

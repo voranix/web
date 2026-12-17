@@ -22,15 +22,7 @@
                     <li><a href="/pages/creadores-voranix.html">Creadores Voranix</a></li>
                     <li><a href="/pages/patrocinadores.html">Patrocinadores</a></li>
                     <li><a href="/pages/contacto.html">Contacto</a></li>
-                    <li class="nav-dropdown admin-access">
-                        <button type="button" class="nav-dropdown-toggle"><i class="fas fa-lock" style="font-size:9px;margin-right:6px;"></i>Acceso <i class="fas fa-chevron-down"></i></button>
-                        <ul class="nav-dropdown-menu">
-                            <li><a href="/pages/creadores.html"><i class="fas fa-star" style="font-size:9px;margin-right:6px;"></i>Portal Creadores</a></li>
-                            <li><a href="/pages/roster-portal.html"><i class="fas fa-users" style="font-size:9px;margin-right:6px;"></i>Portal Roster</a></li>
-                            <li><a href="/pages/influencer-portal.html"><i class="fas fa-hashtag" style="font-size:9px;margin-right:6px;"></i>Portal Influencers</a></li>
-                            <li><a href="/admin/admin.html"><i class="fas fa-lock" style="font-size:9px;margin-right:6px;"></i>Admin</a></li>
-                        </ul>
-                    </li>
+                    <li><a href="/pages/portales.html"><i class="fas fa-lock" style="font-size:9px;margin-right:6px;"></i>Acceso</a></li>
                 </ul>
             </nav>
         </div>

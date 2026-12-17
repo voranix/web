@@ -1144,6 +1144,7 @@ import {
 
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
 import { auth, db, storage, escapeHtml, functionsInstance } from "/assets/js/firebase-config.js";
+import { puedeEntrar, irAPortales } from "/assets/js/portales.js";
 import { initNotificationBell } from "/assets/js/notificaciones.js";
 
 // Habilita "Agregar a pantalla de inicio" (PWA) y deja el service worker
@@ -1652,8 +1653,7 @@ function rolesLabel(roles){
 }
 
 function hasValidRole(profile){
-    return profile && profile.active !== false &&
-        profileRoles(profile).some(role => ["admin", "editor", "capitan", "segundocapitan"].includes(role));
+    return puedeEntrar(profile, "admin");
 }
 
 function isCapitan(){
@@ -6704,7 +6704,7 @@ onAuthStateChanged(auth, async (user) => {
         currentProfile = null;
         if(unsubscribeList) unsubscribeList();
         notifBell.stop();
-        showLogin();
+        irAPortales("admin");
         return;
     }
 
@@ -6712,8 +6712,7 @@ onAuthStateChanged(auth, async (user) => {
         currentProfile = await loadProfile(user);
 
         if(!hasValidRole(currentProfile)){
-            showError(loginError, "Tu cuenta no tiene permisos de administración.");
-            await signOut(auth);
+            irAPortales("admin", "sin-acceso");
             return;
         }
 

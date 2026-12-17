@@ -592,6 +592,7 @@
     import { httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
     import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
     import { auth, db, storage, escapeHtml, functionsInstance } from "/assets/js/firebase-config.js";
+    import { puedeEntrar, irAPortales } from "/assets/js/portales.js";
     import { initNotificationBell } from "/assets/js/notificaciones.js";
     import { initParticles } from "/assets/js/particles.js";
 
@@ -1687,8 +1688,7 @@ ${guildId ? `
     }
 
     function hasPortalAccess(profile){
-        return profile && profile.active !== false &&
-            profileRoles(profile).some(role => ["admin", "editor", "creador"].includes(role));
+        return puedeEntrar(profile, "creadores");
     }
 
     async function loadProfile(user){
@@ -2803,15 +2803,14 @@ ${renderCambiarPassword()}`;
     onAuthStateChanged(auth, async (user) => {
         if(!user){
             stopListeners();
-            showLogin();
+            irAPortales("creadores");
             return;
         }
 
         try{
             const profile = await loadProfile(user);
             if(!hasPortalAccess(profile)){
-                loginError.textContent = "Tu cuenta no tiene acceso al portal de creadores.";
-                await signOut(auth);
+                irAPortales("creadores", "sin-acceso");
                 return;
             }
             showShell(user, profile);
