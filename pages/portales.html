@@ -11,8 +11,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
-        .acceso-wrap{ min-height:70vh; display:grid; place-items:center; padding:24px; }
-        .acceso-card{ width:min(640px,100%); }
+        .acceso-wrap{ min-height:70vh; display:flex; justify-content:center; align-items:flex-start; padding:48px 24px; }
+        .acceso-card{ width:min(640px,100%); margin:0 auto; }
+        .acceso-card .login-card{ width:100%; margin:0 auto; }
         .acceso-status{ min-height:24px; }
         .acceso-lista{ display:grid; gap:14px; margin-top:18px; }
         .acceso-item{ display:flex; align-items:center; gap:16px; padding:18px 20px; background:var(--card); border:1px solid var(--border-accent); border-radius:var(--r-lg); color:inherit; text-decoration:none; transition:transform .2s ease, box-shadow .2s ease; }
