@@ -1859,7 +1859,7 @@ section h2 { position: relative; }
 .nos-rings span:nth-child(2) { inset:12%; border-color:rgba(255,46,147,0.3); animation-duration:18s; animation-direction:reverse; }
 .nos-rings span:nth-child(3) { inset:26%; border:1px solid rgba(34,211,238,0.25); animation-duration:30s; }
 @keyframes nosSpin { to { transform:rotate(360deg); } }
-.nos-hero > * { position:relative; z-index:1; }
+.nos-hero > :not(.nos-rings) { position:relative; z-index:1; }
 .nos-eyebrow { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--celeste); margin-bottom:14px; animation:nosFade .9s ease both; }
 .nos-title { font-size:clamp(3rem,11vw,7rem); letter-spacing:6px; margin:0; line-height:1; display:flex; justify-content:center; gap:2px; }
 .nos-title span {
