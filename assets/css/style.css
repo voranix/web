@@ -449,6 +449,7 @@ body.erineo-modal-open { overflow:hidden; }
 .social-card.instagram { color:#E4405F; } .social-card.instagram:hover { border-color:#E4405F; box-shadow:0 8px 28px rgba(228,64,95,0.2); }
 .social-card.twitch { color:#9146FF; } .social-card.twitch:hover { border-color:#9146FF; box-shadow:0 8px 28px rgba(145,70,255,0.2); }
 .social-card.tiktok { color:#00f2ea; } .social-card.tiktok:hover { border-color:#00f2ea; box-shadow:0 8px 28px rgba(0,242,234,0.2); }
+.social-card.x { color:#e7e9ea; } .social-card.x:hover { border-color:#e7e9ea; box-shadow:0 8px 28px rgba(231,233,234,0.15); }
 .social-duplicate { display:none; }
 
 /* ================= BRANDS SLIDER ================= */
