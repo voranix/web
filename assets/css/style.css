@@ -1462,8 +1462,9 @@ td img{width:50px;height:50px;object-fit:cover;border-radius:var(--r-sm);border:
 .home-live-player-text p { font-size: 12px; color: var(--gris); margin: 0; display: flex; align-items: center; gap: 6px; }
 .home-live-player-text p i { color: #ff2d55; font-size: 11px; }
 
-.home-live-thumbs { display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; }
+.home-live-thumbs { display: flex; flex-direction: row; gap: 12px; overflow-x: auto; overflow-y: hidden; padding-bottom: 6px; }
 .home-live-thumb {
+    flex: 0 0 200px;
     display: flex; align-items: center; gap: 10px; padding: 10px; text-align: left;
     background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: var(--r-md);
     color: #fff; cursor: pointer; transition: var(--ease); font-family: inherit;
