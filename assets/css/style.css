@@ -1798,13 +1798,20 @@ section h2 { position: relative; }
 .btn-hud-primary:hover { color: #fff; border-color: transparent; filter: brightness(1.12); }
 
 /* ================= HOME: EN VIVO + QUÉ ES VORANIX (lado a lado) ================= */
-.home-duo { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:48px; align-items:start; padding:70px 0 40px; }
+.home-duo {
+    display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:40px; align-items:start;
+    max-width:1280px; margin:0 auto; padding:70px 16px 40px;
+}
 .home-duo-live, .home-duo-about { min-width:0; }
 .home-duo .home-live-section { padding:0; }
 .home-duo .home-live-section > h2 { text-align:left; }
 .home-duo-about.about-home { padding:0; overflow:visible; }
 .home-duo-about > .container { padding:0; max-width:none; }
 .home-duo-about .about-grid { grid-template-columns:1fr; gap:24px; }
-@media (max-width: 1000px) {
-    .home-duo { grid-template-columns:1fr; gap:40px; padding:50px 0 20px; }
+.home-duo-about .about-img-wrap { max-width:200px; margin:0 auto; border-radius:50%; }
+.home-duo-about .about-img-wrap::after { display:none; }
+.home-duo-about .about-left { text-align:center; }
+@media (max-width: 1200px) {
+    .home-duo { grid-template-columns:1fr; gap:40px; padding:50px 16px 20px; }
+    .home-duo-about .about-left { display:none; }
 }
