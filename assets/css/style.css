@@ -1935,3 +1935,15 @@ section h2 { position: relative; }
     .nos-rings span, .nos-title span, .nos-cinta-track, .nos-dot, .nos-card::before, .nos-eyebrow, .nos-sub, .nos-hero .header-buttons { animation:none !important; }
     .nos-card:hover { transform:none; }
 }
+
+/* ================= CREADORES VORANIX (streamers + influencers) ================= */
+.cv-tabs { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px; }
+.cv-tab {
+    font-family:'Orbitron',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    color:#fff; text-decoration:none; padding:12px 22px; border:1px solid rgba(123,44,255,0.45);
+    clip-path:var(--chamfer-sm); background:rgba(123,44,255,0.08); transition:background .3s ease, border-color .3s ease, transform .3s ease;
+}
+.cv-tab:hover, .cv-tab.active { background:var(--grad); border-color:transparent; transform:translateY(-2px); }
+.cv-seccion { padding:70px 16px 30px; scroll-margin-top:90px; }
+.cv-seccion .section-title p { color:var(--gris); }
+@media (prefers-reduced-motion: reduce) { .cv-tab { transition:none; } }
