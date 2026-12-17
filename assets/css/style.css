@@ -467,7 +467,7 @@ body.erineo-modal-open { overflow:hidden; }
     min-width:220px; background:var(--card); border:1px solid var(--border); border-radius:var(--r-lg);
     padding:24px 20px; text-align:center; transition:var(--ease); text-decoration:none; display:block;
 }
-.brand-card img { width:90px; height:90px; object-fit:contain; margin-bottom:12px; transition:var(--ease); }
+.brand-card img { display:block; width:90px; height:90px; object-fit:contain; margin:0 auto 12px; transition:var(--ease); }
 .brand-card h3 { color:#fff; font-size:14px; margin-bottom:4px; }
 .brand-card span { font-size:10px; letter-spacing:1px; color:var(--gris-dark); text-transform:uppercase; }
 .brand-card:hover { transform:translateY(-6px); border-color:var(--morado); }
