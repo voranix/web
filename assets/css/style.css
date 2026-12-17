@@ -1898,8 +1898,8 @@ section h2 { position: relative; }
 .nos-card p { color:var(--gris); font-size:14px; line-height:1.8; margin:0; }
 
 .nos-cinta { overflow:hidden; border-top:1px solid rgba(123,44,255,0.25); border-bottom:1px solid rgba(123,44,255,0.25); padding:20px 0; background:rgba(123,44,255,0.05); margin:30px 0 0; }
-.nos-cinta-track { display:flex; gap:48px; width:max-content; animation:nosMarquee 28s linear infinite; }
-.nos-cinta-track span { font-family:'Orbitron',sans-serif; font-size:clamp(16px,2.4vw,24px); letter-spacing:2px; color:#fff; white-space:nowrap; }
+.nos-cinta-track { display:flex; width:max-content; animation:nosMarquee 28s linear infinite; }
+.nos-cinta-track span { font-family:'Orbitron',sans-serif; font-size:clamp(16px,2.4vw,24px); letter-spacing:2px; color:#fff; white-space:nowrap; padding-right:48px; }
 .nos-cinta-track span:nth-child(even) { color:var(--rosa-light); }
 .nos-cinta:hover .nos-cinta-track { animation-play-state:paused; }
 @keyframes nosMarquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
@@ -1948,19 +1948,18 @@ section h2 { position: relative; }
 
 /* ================= DIVISOR VRX (letras en movimiento) ================= */
 .vrx-strip {
-    overflow:hidden; position:relative; padding:14px 0;
+    overflow:hidden; position:relative; padding:8px 0;
     border-top:1px solid rgba(123,44,255,0.35); border-bottom:1px solid rgba(255,46,147,0.35);
     background:linear-gradient(90deg,rgba(123,44,255,0.10),rgba(255,46,147,0.08),rgba(34,211,238,0.06));
 }
-.vrx-track { display:flex; gap:56px; width:max-content; animation:vrxMarquee 22s linear infinite; }
+.vrx-track { display:flex; width:max-content; animation:vrxMarquee 22s linear infinite; }
 .vrx-track span {
-    font-family:'Orbitron',sans-serif; font-weight:800; font-size:clamp(22px,4vw,44px); letter-spacing:10px;
+    font-family:'Orbitron',sans-serif; font-weight:800; font-size:clamp(14px,2.2vw,24px); letter-spacing:6px; padding-right:56px;
     background:linear-gradient(120deg,#fff 0%,var(--celeste) 40%,var(--rosa) 80%,var(--naranja) 100%);
     -webkit-background-clip:text; background-clip:text; color:transparent; white-space:nowrap;
     animation:vrxPulso 2.4s ease-in-out infinite;
 }
 .vrx-track span:nth-child(even) { animation-delay:1.2s; }
-.vrx-strip:hover .vrx-track { animation-play-state:paused; }
 @keyframes vrxMarquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
 @keyframes vrxPulso { 0%,100% { opacity:.55; } 50% { opacity:1; text-shadow:0 0 22px rgba(255,46,147,0.35); } }
 @media (prefers-reduced-motion: reduce) { .vrx-track, .vrx-track span { animation:none; } }
