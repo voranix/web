@@ -1945,3 +1945,22 @@ section h2 { position: relative; }
 .cv-seccion { padding:70px 16px 30px; scroll-margin-top:90px; }
 .cv-seccion .section-title p { color:var(--gris); }
 @media (prefers-reduced-motion: reduce) { .cv-tab { transition:none; } }
+
+/* ================= DIVISOR VRX (letras en movimiento) ================= */
+.vrx-strip {
+    overflow:hidden; position:relative; padding:14px 0;
+    border-top:1px solid rgba(123,44,255,0.35); border-bottom:1px solid rgba(255,46,147,0.35);
+    background:linear-gradient(90deg,rgba(123,44,255,0.10),rgba(255,46,147,0.08),rgba(34,211,238,0.06));
+}
+.vrx-track { display:flex; gap:56px; width:max-content; animation:vrxMarquee 22s linear infinite; }
+.vrx-track span {
+    font-family:'Orbitron',sans-serif; font-weight:800; font-size:clamp(22px,4vw,44px); letter-spacing:10px;
+    background:linear-gradient(120deg,#fff 0%,var(--celeste) 40%,var(--rosa) 80%,var(--naranja) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent; white-space:nowrap;
+    animation:vrxPulso 2.4s ease-in-out infinite;
+}
+.vrx-track span:nth-child(even) { animation-delay:1.2s; }
+.vrx-strip:hover .vrx-track { animation-play-state:paused; }
+@keyframes vrxMarquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@keyframes vrxPulso { 0%,100% { opacity:.55; } 50% { opacity:1; text-shadow:0 0 22px rgba(255,46,147,0.35); } }
+@media (prefers-reduced-motion: reduce) { .vrx-track, .vrx-track span { animation:none; } }
