@@ -98,7 +98,7 @@ export function iniciarEsfera(canvas, caption) {
                 // Halo de color alrededor del destello.
                 ctx.fillStyle = `rgba(${r},${g},${b},${0.35 * pico})`;
                 ctx.beginPath();
-                ctx.arc(px, py, tam * 3.2, 0, Math.PI * 2);
+                ctx.arc(px, py, tam * 2.2, 0, Math.PI * 2);
                 ctx.fill();
                 // Núcleo casi blanco.
                 ctx.fillStyle = `rgba(255,255,255,${0.9 * pico})`;
@@ -106,7 +106,7 @@ export function iniciarEsfera(canvas, caption) {
                 ctx.arc(px, py, tam * 0.9, 0, Math.PI * 2);
                 ctx.fill();
                 // Estrella de 4 puntas.
-                const largo = tam * (3 + pico * 7);
+                const largo = tam * (1.6 + pico * 3.2);
                 const ancho = tam * 0.28;
                 ctx.fillStyle = `rgba(${r},${g},${b},${0.85 * pico})`;
                 ctx.beginPath();
